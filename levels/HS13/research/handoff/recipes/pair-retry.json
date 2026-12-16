@@ -1,0 +1,29 @@
+{
+  "sector": 4,
+  "description": "缩短折返，尝试拿 B，历史结果未达标",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "vcqTug516",
+      "index": 0,
+      "seed": 756336,
+      "args": [
+        "flatmode",
+        "retime42_516.py",
+        "uzcTug0",
+        "vcqTug",
+        "33976",
+        "34180",
+        "uzcTug0:34180,uyfTug0:34207,uemTug0:34144,uxmTug0:34190,ppZ70:33965,uekPost0:34144",
+        "89",
+        "251",
+        "0",
+        "756336"
+      ],
+      "guard": null,
+      "program": "retime42_516",
+      "source": "uzcTug0",
+      "target": "vcqTug"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sector": 3,
+  "description": "兼容线第三盘点侧沿实验",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "ukBowl516",
+      "index": 0,
+      "seed": 411323,
+      "args": [
+        "flatmode",
+        "bowlTrack516.py",
+        "spbCP30",
+        "ukPass",
+        "3",
+        "39",
+        "246",
+        "411323",
+        "10",
+        "2"
+      ],
+      "guard": null,
+      "program": "bowlTrack516",
+      "source": "spbCP30",
+      "target": "ukPass"
+    }
+  ]
+}

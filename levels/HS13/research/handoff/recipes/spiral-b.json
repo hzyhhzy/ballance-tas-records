@@ -1,0 +1,31 @@
+{
+  "sector": 5,
+  "description": "第二颗螺旋分同向落层，未接通",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "vbbRise516",
+      "index": 0,
+      "seed": 735987,
+      "args": [
+        "flatmode",
+        "orbitBands516.py",
+        "sprintRTX516",
+        "vbbPath",
+        "51730",
+        "52024",
+        "1",
+        "uzcrPath@0,sjPath@0,uyvPath@0,sgPath@-1598,uwrPath@-1598,vbaPath@-1598,urzPath@-1598",
+        "162",
+        "322",
+        "208",
+        "12",
+        "735987"
+      ],
+      "guard": null,
+      "program": "orbitBands516",
+      "source": "sprintRTX516",
+      "target": "vbbPath"
+    }
+  ]
+}

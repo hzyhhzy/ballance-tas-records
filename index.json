@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "records": [
+    {
+      "id": "HS13-8608-264Hz-v18",
+      "path": "levels/HS13/8608-v18",
+      "category": "HS",
+      "level": 13,
+      "score": 8608,
+      "fps": 264,
+      "status": "verified"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "HS13-8608-264Hz-v18",
+  "category": "HS",
+  "level": 13,
+  "revision": 18,
+  "status": "verified",
+  "fps": 264,
+  "frames": 59548,
+  "tas": "HS13-8608-264Hz-v18.tas",
+  "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+  "score": 8608,
+  "energy": 6108,
+  "lives": 6,
+  "level_bonus": 1300,
+  "finish": 53472,
+  "active_finish": 52612,
+  "sr_last_change_frame": 53474,
+  "stop_event": 53475,
+  "sr_ms": 195829.546875,
+  "settlement_frame": 59547,
+  "excluded_frames": 860,
+  "esc_pairs": [
+    [
+      7492,
+      7642
+    ],
+    [
+      12176,
+      12332
+    ],
+    [
+      26200,
+      26456
+    ],
+    [
+      32506,
+      32652
+    ],
+    [
+      41249,
+      41401
+    ]
+  ],
+  "waypoints": 92,
+  "clock_sha256": "c0a1136c378459e451500fca8583a430dcf7f10512244d7345e09054e4a074b9",
+  "key_runs": 3092
+}

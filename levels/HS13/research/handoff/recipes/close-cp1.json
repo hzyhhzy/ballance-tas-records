@@ -1,0 +1,29 @@
+{
+  "sector": 1,
+  "description": "重放盘底的暂停筛选，复现已存档的 vahCP1",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "vahFloor516",
+      "index": 0,
+      "seed": 135835,
+      "args": [
+        "closeCP1_39",
+        "vaelLow0",
+        "vahCP1",
+        "7172",
+        "7574",
+        "2049",
+        "vaelLow",
+        "440",
+        "7578",
+        "9",
+        "1"
+      ],
+      "guard": null,
+      "program": "closeCP1_39",
+      "source": "vaelLow0",
+      "target": "vahCP1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "sector": 5,
+  "description": "反向少落一圈的出射对照，已知总体慢",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "tut50822Close516",
+      "index": 0,
+      "seed": 107199,
+      "args": [
+        "flatmode",
+        "sprintHelix516.py",
+        "tuSpin70",
+        "tut50822Close",
+        "50822",
+        "51580",
+        "108",
+        "148",
+        "182",
+        "11",
+        "3",
+        "107199"
+      ],
+      "guard": null,
+      "program": "sprintHelix516",
+      "source": "tuSpin70",
+      "target": "tut50822Close"
+    }
+  ]
+}

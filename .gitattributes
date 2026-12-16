@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.tas binary
+*.zip binary
+*.gz binary
+*.patch text eol=lf
+*.csv text eol=lf
+*.cfg text eol=lf

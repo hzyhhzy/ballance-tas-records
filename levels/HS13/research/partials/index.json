@@ -1,0 +1,3600 @@
+[
+  {
+    "seed": "umHi110",
+    "sector": 1,
+    "path": "s1/umHi110.tas",
+    "description": "开局变纸与第一颗分数球",
+    "group": "opening",
+    "checked": "player-r3",
+    "frames": 3784,
+    "last_frame": 3783,
+    "active_last_frame": 3783,
+    "esc_pairs": [],
+    "sha256": "1a140375bbb6878b0aec1f60f9cf5233109d6568dd2f7c8a6c390f49b9063765",
+    "source_frames": 59548,
+    "source_sha256": "1d68b81ea1d730f8d3916c8b3fc45b331a6cdaa9a200d3f0b5bbb9c2841a1b3d",
+    "recipe": "",
+    "case": "umHiR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 3784,
+      "inputSHA": "1a140375bbb6878b0aec1f60f9cf5233109d6568dd2f7c8a6c390f49b9063765",
+      "timer": {
+        "frames": 2870,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 3783,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 2870,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 2211,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 2211,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 2870,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 2870,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "a491a3a58f3dbe6c5331c498bb63a51e65321f3425f21ba9b6117f16e77bc4fe",
+    "last": {
+      "sector": "1",
+      "energy": "1078",
+      "lives": "3",
+      "sr_api_ms": "10863.637"
+    },
+    "last_xyz": [
+      -1159.3337,
+      -7.856239,
+      936.09265
+    ],
+    "last_v": [
+      14.00764,
+      -2.1662471,
+      1.9453716
+    ]
+  },
+  {
+    "seed": "vccArc10",
+    "sector": 1,
+    "path": "s1/vccArc10.tas",
+    "description": "撞沿角度 B，仅留中途候选",
+    "group": "contact",
+    "checked": "sample",
+    "frames": 4825,
+    "last_frame": 4824,
+    "active_last_frame": 4824,
+    "esc_pairs": [],
+    "sha256": "a47351208534ab3ed4c494611850406c96f33ac417d3f43c3eec69c4879df79c",
+    "source_frames": 59548,
+    "source_sha256": "cee7c133c9d3f21ef4f01d7dc710e17c173355ec34bd2d1f6484914b1d767dd2",
+    "recipe": "contact-b",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "98c2933d27d037a288f5d1c188c9041bb2113dbd0465fa90e2979a08bbec7f90",
+    "last": {
+      "sector": "1",
+      "energy": "1450",
+      "lives": "3",
+      "sr_api_ms": "14806.818"
+    },
+    "last_xyz": [
+      -1108.3235,
+      -5.359703,
+      938.1459
+    ],
+    "last_v": [
+      3.0862875,
+      3.671952,
+      3.0148764
+    ]
+  },
+  {
+    "seed": "vcaArc30",
+    "sector": 1,
+    "path": "s1/vcaArc30.tas",
+    "description": "撞沿二次弹起，已完成第 4 小段",
+    "group": "contact",
+    "checked": "sample",
+    "frames": 4871,
+    "last_frame": 4870,
+    "active_last_frame": 4870,
+    "esc_pairs": [],
+    "sha256": "5a0d4cd94e00a5afe21a3ecea1f2efb6b32769caddcc2c21f735b99a6afd510c",
+    "source_frames": 59548,
+    "source_sha256": "355073eb6883efe60ee81ade42106d593e182b580a5b274fe209b39bc0cb25c2",
+    "recipe": "contact-a",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "fa3c00f89116da2fc1b1f98b919c8d10a154df2e8d204f799f884b78338c61eb",
+    "last": {
+      "sector": "1",
+      "energy": "1450",
+      "lives": "3",
+      "sr_api_ms": "14981.061"
+    },
+    "last_xyz": [
+      -1106.5015,
+      -4.999705,
+      939.2302
+    ],
+    "last_v": [
+      6.896849,
+      -0.30711702,
+      -0.46536997
+    ]
+  },
+  {
+    "seed": "uxpUp70",
+    "sector": 1,
+    "path": "s1/uxpUp70.tas",
+    "description": "纸球撞沿后出弯，早期候选",
+    "group": "opening",
+    "checked": "player-r3",
+    "frames": 5106,
+    "last_frame": 5105,
+    "active_last_frame": 5105,
+    "esc_pairs": [],
+    "sha256": "2292da7fdfcaa44202ba047ee1c26c6772b0aa434f7c3b214312a37c5a6b84cf",
+    "source_frames": 59548,
+    "source_sha256": "fb217f8e2561ec2ef81b422658d62c88816957d5d1a4a31dea30b80b977982a0",
+    "recipe": "",
+    "case": "uxpTurnR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 5106,
+      "inputSHA": "2292da7fdfcaa44202ba047ee1c26c6772b0aa434f7c3b214312a37c5a6b84cf",
+      "timer": {
+        "frames": 4192,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 5105,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 4192,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 3533,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 3533,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 4192,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 4192,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "56d86e9dba9c07e974c54d4eaba615d312b4673dfa2b75eb165f72a9b36319bd",
+    "last": {
+      "sector": "1",
+      "energy": "1548",
+      "lives": "3",
+      "sr_api_ms": "15871.212"
+    },
+    "last_xyz": [
+      -1088.1322,
+      -5.999871,
+      934.6496
+    ],
+    "last_v": [
+      13.826839,
+      -1.3203845,
+      -1.3717568
+    ]
+  },
+  {
+    "seed": "uykpt80",
+    "sector": 1,
+    "path": "s1/uykpt80.tas",
+    "description": "另一条撞沿出口接风扇",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7112,
+    "last_frame": 7111,
+    "active_last_frame": 7111,
+    "esc_pairs": [],
+    "sha256": "63154e9fde823aee54ea9795210f175922d9432305f7e2c1d49c358fb2445b8f",
+    "source_frames": 59548,
+    "source_sha256": "3068b4853596d893e73879af8fa506e85b35bdfd2de7c4690f392e5a82ad0fa6",
+    "recipe": "fan-c",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "fbdb041daeb14809a4a31a762dd224e251531a7077710c72b8cd5bb7ddbfc599",
+    "last": {
+      "sector": "1",
+      "energy": "1633",
+      "lives": "3",
+      "sr_api_ms": "23469.697"
+    },
+    "last_xyz": [
+      -912.0371,
+      -43.219128,
+      884.2165
+    ],
+    "last_v": [
+      1.6161836,
+      -6.083698,
+      -14.524553
+    ]
+  },
+  {
+    "seed": "vabpt80",
+    "sector": 1,
+    "path": "s1/vabpt80.tas",
+    "description": "风扇出口备选，未接盘底",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7128,
+    "last_frame": 7127,
+    "active_last_frame": 7127,
+    "esc_pairs": [],
+    "sha256": "036ed40c0f7c4374859b2b884ab88ff92028b62890c900be29fbb0b9c87c9a0f",
+    "source_frames": 59548,
+    "source_sha256": "de8f794f5ac3e8c17496bb369ed20cfeb908bbc856eed586d520f9eadec000d2",
+    "recipe": "fan-a",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "7659fd2313517ce459ffa9bba0fb04ba1ca0b845a00f39a14d761e49b77c8cce",
+    "last": {
+      "sector": "1",
+      "energy": "1632",
+      "lives": "3",
+      "sr_api_ms": "23530.303"
+    },
+    "last_xyz": [
+      -912.14,
+      -43.988297,
+      882.3994
+    ],
+    "last_v": [
+      1.8189037,
+      -8.131826,
+      -14.598274
+    ]
+  },
+  {
+    "seed": "uxpDh10",
+    "sector": 1,
+    "path": "s1/uxpDh10.tas",
+    "description": "第一节下坡，尚未进盘",
+    "group": "opening",
+    "checked": "player-r3",
+    "frames": 7363,
+    "last_frame": 7362,
+    "active_last_frame": 7362,
+    "esc_pairs": [],
+    "sha256": "7b33ae3d14f6c7b345b9a12b9538083c0c3855d3e6d2442e64b23e211e3755dc",
+    "source_frames": 59548,
+    "source_sha256": "d749e43031d52758ae533cfdcbfca97f24f4f3f90f6049f66cc8181eb70a3887",
+    "recipe": "",
+    "case": "uxpDiveR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 7363,
+      "inputSHA": "7b33ae3d14f6c7b345b9a12b9538083c0c3855d3e6d2442e64b23e211e3755dc",
+      "timer": {
+        "frames": 6449,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 7362,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 6449,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 5790,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 5790,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 6449,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 6449,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "302642997cf041e22b1e9fab1568a0e308c6d82cbdfaca50579773d8a178a553",
+    "last": {
+      "sector": "1",
+      "energy": "1631",
+      "lives": "3",
+      "sr_api_ms": "24420.455"
+    },
+    "last_xyz": [
+      -906.0393,
+      -55.846523,
+      859.03424
+    ],
+    "last_v": [
+      -3.6735566,
+      0.266132,
+      -13.517766
+    ]
+  },
+  {
+    "seed": "vacDh10",
+    "sector": 1,
+    "path": "s1/vacDh10.tas",
+    "description": "风扇备选，盘底入射仅留中途候选",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7369,
+    "last_frame": 7368,
+    "active_last_frame": 7368,
+    "esc_pairs": [],
+    "sha256": "2ce09f33933fa153503c0312aebbe6cd66ef8932db1bcd75c469969eb8d58cc0",
+    "source_frames": 59548,
+    "source_sha256": "56d5491790916f48b3aa81b55cc70f6048782f35032ba1bb0c4c73217d1b3aa8",
+    "recipe": "fan-b",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "fe64a955894e6992bdcfa0697bf675fa57cd71947d8c5fda729beeb40954024d",
+    "last": {
+      "sector": "1",
+      "energy": "1631",
+      "lives": "3",
+      "sr_api_ms": "24443.182"
+    },
+    "last_xyz": [
+      -906.3042,
+      -55.812614,
+      858.8797
+    ],
+    "last_v": [
+      -3.950005,
+      1.3842895,
+      -14.356409
+    ]
+  },
+  {
+    "seed": "vaelCP1",
+    "sector": 1,
+    "path": "s1/vaelCP1.tas",
+    "description": "盘底筛选的旧名称，与 vahCP1 的输入逐字节相同",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7640,
+    "last_frame": 7639,
+    "active_last_frame": 7489,
+    "esc_pairs": [
+      [
+        7466,
+        7616
+      ]
+    ],
+    "sha256": "81f8f845e586f0c06360717f604921650b59b9451cec7c4d8f9e1280d514b948",
+    "source_frames": 59698,
+    "source_sha256": "22515c188f0a3efaa7438e94441883cc644ea56030d4f5bc7cb3d2d28fa1a338",
+    "recipe": "close-cp1",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "82bc61730e14f221fde98032365813f7baacbeac6db11e0682fff41d4b1fdb07",
+    "last": {
+      "sector": "2",
+      "energy": "2050",
+      "lives": "3",
+      "sr_api_ms": "24901.516"
+    },
+    "last_xyz": [
+      -909.1368,
+      -55.930603,
+      846.7672
+    ],
+    "last_v": [
+      1.7218331,
+      -2.2896056,
+      -15.837925
+    ]
+  },
+  {
+    "seed": "vagCP1",
+    "sector": 1,
+    "path": "s1/vagCP1.tas",
+    "description": "新开局盘底备选，暂停 152 帧",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7640,
+    "last_frame": 7639,
+    "active_last_frame": 7487,
+    "esc_pairs": [
+      [
+        7466,
+        7618
+      ]
+    ],
+    "sha256": "ddd8e9282c7f2f0625aee4bc2bdd64110bf1c68c5f73e47beb5dbea2a0bcce3a",
+    "source_frames": 59700,
+    "source_sha256": "6d5cb77f0d97dbd16a3eccd45316519702547f41b1ab582ac3935004ee6296bb",
+    "recipe": "s2-alt",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "99d8d6e1578110b16ddadd74e822f47e2b44aed9ffee880e3eef7a9bd7932c78",
+    "last": {
+      "sector": "2",
+      "energy": "2050",
+      "lives": "3",
+      "sr_api_ms": "24893.94"
+    },
+    "last_xyz": [
+      -909.40735,
+      -55.892136,
+      846.89954
+    ],
+    "last_v": [
+      -0.069764525,
+      -2.1626744,
+      -14.98812
+    ]
+  },
+  {
+    "seed": "vahCP1",
+    "sector": 1,
+    "path": "s1/vahCP1.tas",
+    "description": "新开局接盘底，盘点有效帧 7478",
+    "group": "front",
+    "checked": "player-r3",
+    "frames": 7640,
+    "last_frame": 7639,
+    "active_last_frame": 7489,
+    "esc_pairs": [
+      [
+        7466,
+        7616
+      ]
+    ],
+    "sha256": "81f8f845e586f0c06360717f604921650b59b9451cec7c4d8f9e1280d514b948",
+    "source_frames": 59698,
+    "source_sha256": "22515c188f0a3efaa7438e94441883cc644ea56030d4f5bc7cb3d2d28fa1a338",
+    "recipe": "s2-main",
+    "case": "vahCPR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 7640,
+      "inputSHA": "81f8f845e586f0c06360717f604921650b59b9451cec7c4d8f9e1280d514b948",
+      "timer": {
+        "frames": 6726,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 7639,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7467,
+            "pause"
+          ],
+          [
+            7617,
+            "unpause"
+          ],
+          [
+            7618,
+            "checkpoint_pre"
+          ],
+          [
+            7628,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 6726,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 6067,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 6067,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 6726,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 6726,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7467,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7617,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7618,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7628,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "82bc61730e14f221fde98032365813f7baacbeac6db11e0682fff41d4b1fdb07",
+    "last": {
+      "sector": "2",
+      "energy": "2050",
+      "lives": "3",
+      "sr_api_ms": "24901.516"
+    },
+    "last_xyz": [
+      -909.1368,
+      -55.930603,
+      846.7672
+    ],
+    "last_v": [
+      1.7218331,
+      -2.2896056,
+      -15.837925
+    ]
+  },
+  {
+    "seed": "vahie10",
+    "sector": 2,
+    "path": "s2/vahie10.tas",
+    "description": "主线停下时最后完成的小段，下一段是 vahie2",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7882,
+    "last_frame": 7881,
+    "active_last_frame": 7731,
+    "esc_pairs": [
+      [
+        7466,
+        7616
+      ]
+    ],
+    "sha256": "c98ccd179776e94d0770f838e51927c939329ffecf45a2b1056ea050f208b32c",
+    "source_frames": 59698,
+    "source_sha256": "319c2b092eb9dd679eba71010a8a37eea6de368393a13cbe8641addac3356dbe",
+    "recipe": "s2-main",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "95d1686d03ea045610f1b32625437fd08c222f471982f739d9b61605e06e5790",
+    "last": {
+      "sector": "2",
+      "energy": "2048",
+      "lives": "3",
+      "sr_api_ms": "25818.182"
+    },
+    "last_xyz": [
+      -910.39154,
+      -58.785694,
+      819.74194
+    ],
+    "last_v": [
+      1.9575939,
+      -1.283556,
+      -14.428661
+    ]
+  },
+  {
+    "seed": "vaiie10",
+    "sector": 2,
+    "path": "s2/vaiie10.tas",
+    "description": "152 帧暂停线，本段只保存中间最优",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7884,
+    "last_frame": 7883,
+    "active_last_frame": 7731,
+    "esc_pairs": [
+      [
+        7466,
+        7618
+      ]
+    ],
+    "sha256": "f219ceb1e0136878617879d70a0bb0be24603ea9bc8e5428e3fb68248ccbc85e",
+    "source_frames": 59700,
+    "source_sha256": "5b23b39577da98e4d6a4bb290d49c53f5fe6a4814ea984e423f7189d3ba01a54",
+    "recipe": "s2-alt",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "e605d5730e77ca3fb911266f795bb6de0ee46116453a0ff490871ef15b1bc583",
+    "last": {
+      "sector": "2",
+      "energy": "2048",
+      "lives": "3",
+      "sr_api_ms": "25818.182"
+    },
+    "last_xyz": [
+      -910.36774,
+      -58.67251,
+      820.4417
+    ],
+    "last_v": [
+      1.883841,
+      -1.3052355,
+      -14.181555
+    ]
+  },
+  {
+    "seed": "vajie10",
+    "sector": 2,
+    "path": "s2/vajie10.tas",
+    "description": "150 帧暂停线异时瞄准，本段只保存中间最优",
+    "group": "front",
+    "checked": "sample",
+    "frames": 7896,
+    "last_frame": 7895,
+    "active_last_frame": 7745,
+    "esc_pairs": [
+      [
+        7466,
+        7616
+      ]
+    ],
+    "sha256": "869337d920b5d3fe3e9e64044920971a7223d40b4cc11226d684ba827a5ec7ae",
+    "source_frames": 59698,
+    "source_sha256": "cda3d2b2c9ba42b9da85ed429bee48896ca259f21149c77973777e0fbdb84253",
+    "recipe": "s2-shift",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "246ce17b44c967789df43db32d57b4e5851d091144f4a56c00cd1ae60615e952",
+    "last": {
+      "sector": "2",
+      "energy": "2048",
+      "lives": "3",
+      "sr_api_ms": "25871.21"
+    },
+    "last_xyz": [
+      -910.5217,
+      -58.810467,
+      818.7833
+    ],
+    "last_v": [
+      1.8278208,
+      -1.3623462,
+      -14.223077
+    ]
+  },
+  {
+    "seed": "uhPass0",
+    "sector": 2,
+    "path": "s2/uhPass0.tas",
+    "description": "第二节结束走侧沿，旧前缀",
+    "group": "rim",
+    "checked": "player-r3",
+    "frames": 12708,
+    "last_frame": 12707,
+    "active_last_frame": 12401,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ]
+    ],
+    "sha256": "49a79c8191f20ef12d60156ece3c54a061cbce798053601010d30267f158dd95",
+    "source_frames": 59548,
+    "source_sha256": "f83d2bebfb5b790341ae6be9b3b2094795c49e3a6d00cd2a1c13724c876b49c7",
+    "recipe": "",
+    "case": "uhPassR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 12708,
+      "inputSHA": "49a79c8191f20ef12d60156ece3c54a061cbce798053601010d30267f158dd95",
+      "timer": {
+        "frames": 11794,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 12707,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12337,
+            "checkpoint_pre"
+          ],
+          [
+            12347,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 11794,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 11135,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 11135,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 11794,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 11794,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12337,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12347,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "7eebbb58a86b1141c24548994fb5a5d960129368aaa81557291878b99c781d71",
+    "last": {
+      "sector": "3",
+      "energy": "3112",
+      "lives": "4",
+      "sr_api_ms": "43507.574"
+    },
+    "last_xyz": [
+      -725.6103,
+      -158.46245,
+      497.6512
+    ],
+    "last_v": [
+      1.1139207,
+      0.1479282,
+      -14.371697
+    ]
+  },
+  {
+    "seed": "uzcRock0",
+    "sector": 3,
+    "path": "s3/uzcRock0.tas",
+    "description": "侧沿旧前缀，完成变石",
+    "group": "boulder",
+    "checked": "sample",
+    "frames": 20405,
+    "last_frame": 20404,
+    "active_last_frame": 20098,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ]
+    ],
+    "sha256": "57ed05b7e85e2b9046eae634e8a263635415e3648fa3b05193f51af86c8da5ef",
+    "source_frames": 69000,
+    "source_sha256": "92d813315b876fe8f8eded331b29ba4c8feb01b984dd9074f9ba0e40e5d03a7c",
+    "recipe": "stone-box",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "b03095cc958449e949cb34bd26c31624054ae54cd1b3928d8d3a4ded8cf53bf6",
+    "last": {
+      "sector": "3",
+      "energy": "3054",
+      "lives": "4",
+      "sr_api_ms": "72662.875"
+    },
+    "last_xyz": [
+      -716.09045,
+      -216.22539,
+      -262.01282
+    ],
+    "last_v": [
+      8.296687e-07,
+      -2.0925045,
+      -0.6352844
+    ]
+  },
+  {
+    "seed": "uzcMove10",
+    "sector": 3,
+    "path": "s3/uzcMove10.tas",
+    "description": "推箱第二小段中途保留值，需继续优化",
+    "group": "boulder",
+    "checked": "sample",
+    "frames": 21557,
+    "last_frame": 21556,
+    "active_last_frame": 21250,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ]
+    ],
+    "sha256": "bbd9518efcedca4e6ea9992bd5eef5c1cacc031cd82e339eb5b6662454ddbe89",
+    "source_frames": 69000,
+    "source_sha256": "d5b2b3bf07d415d1f7d216cd406cd6c69f39ee167cf9e5bd1213055766a827f4",
+    "recipe": "stone-box",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "5b57d19b684cbdb791d9f8de605142ee0037f131e290ad1597d62201e6c64f92",
+    "last": {
+      "sector": "3",
+      "energy": "3045",
+      "lives": "4",
+      "sr_api_ms": "77026.516"
+    },
+    "last_xyz": [
+      -732.0107,
+      -220.61604,
+      -323.08813
+    ],
+    "last_v": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "seed": "uzcMove00",
+    "sector": 3,
+    "path": "s3/uzcMove00.tas",
+    "description": "石球推箱完成第一小段",
+    "group": "boulder",
+    "checked": "sample",
+    "frames": 21584,
+    "last_frame": 21583,
+    "active_last_frame": 21277,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ]
+    ],
+    "sha256": "6f715199fac7d4dcbb77b1b18dd62a150199750e727ddde77eb93156e4523ea2",
+    "source_frames": 69000,
+    "source_sha256": "5277f27b118b7c5cebe11addaf8f964d1192bda2443b920d224b280a693fbc46",
+    "recipe": "stone-box",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "2d859fd517c0ea6f909eb9405e6dfbda5efe23c795b9adbf4911685ad28792a7",
+    "last": {
+      "sector": "3",
+      "energy": "3045",
+      "lives": "4",
+      "sr_api_ms": "77128.79"
+    },
+    "last_xyz": [
+      -731.9813,
+      -220.5423,
+      -323.41913
+    ],
+    "last_v": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "seed": "spPass0",
+    "sector": 3,
+    "path": "s3/spPass0.tas",
+    "description": "兼容实验，过沙袋区",
+    "group": "compat",
+    "checked": "player-r3",
+    "frames": 29158,
+    "last_frame": 29157,
+    "active_last_frame": 28589,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ]
+    ],
+    "sha256": "cb15cbec8f49a2aa28bcef3e34997c7c2f0540b3e6644f89b040d813bda84530",
+    "source_frames": 69818,
+    "source_sha256": "750cb6acfce495faf4208b922ab7639708c01d518d7e34b463bb06d4b29b34e5",
+    "recipe": "sack-out",
+    "case": "spPassR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 29158,
+      "inputSHA": "cb15cbec8f49a2aa28bcef3e34997c7c2f0540b3e6644f89b040d813bda84530",
+      "timer": {
+        "frames": 28244,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 29157,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26195,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 28244,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 26267,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 26267,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 28244,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 28244,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26195,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "ec6ff21c20160884ef9d16ca47b2bd84756a89b04050386738862e8663ebaf2e",
+    "last": {
+      "sector": "3",
+      "energy": "3530",
+      "lives": "5",
+      "sr_api_ms": "104825.76"
+    },
+    "last_xyz": [
+      -724.13916,
+      -254.09453,
+      -864.17706
+    ],
+    "last_v": [
+      0.13171428,
+      0.4926321,
+      -14.038746
+    ]
+  },
+  {
+    "seed": "spSlopeB",
+    "sector": 3,
+    "path": "s3/spSlopeB.tas",
+    "description": "兼容实验，末段长坡",
+    "group": "compat",
+    "checked": "player-r3",
+    "frames": 31026,
+    "last_frame": 31025,
+    "active_last_frame": 30457,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ]
+    ],
+    "sha256": "19a756825707865c0a89378e23c0005843cd8599fae069b438e77c60052b4bdf",
+    "source_frames": 69818,
+    "source_sha256": "ce3555b4b750bf355ce84cda16d03bd83f95918bb2bacfebd001d5c301152b0b",
+    "recipe": "slope-out",
+    "case": "spSlopeR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 31026,
+      "inputSHA": "19a756825707865c0a89378e23c0005843cd8599fae069b438e77c60052b4bdf",
+      "timer": {
+        "frames": 30112,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 31025,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26195,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 30112,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 28135,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 28135,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 30112,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 30112,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26195,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "d05f45c46c7cd4558df1dc26d21ec31148a359897ae38a4815ed6ab49a72e420",
+    "last": {
+      "sector": "3",
+      "energy": "3516",
+      "lives": "5",
+      "sr_api_ms": "111901.516"
+    },
+    "last_xyz": [
+      -723.1516,
+      -268.0065,
+      -1067.2743
+    ],
+    "last_v": [
+      -0.041319817,
+      -1.3257381,
+      -14.36791
+    ]
+  },
+  {
+    "seed": "spbCP30",
+    "sector": 3,
+    "path": "s3/spbCP30.tas",
+    "description": "兼容线过第三盘，尚未优化侧沿",
+    "group": "compat",
+    "checked": "sample",
+    "frames": 32916,
+    "last_frame": 32915,
+    "active_last_frame": 32203,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ],
+      [
+        32518,
+        32662
+      ]
+    ],
+    "sha256": "f91f880258d2c6e60f1f5ca05e012c1868b7dec2b3ae98852e0c1765dfdc8729",
+    "source_frames": 69962,
+    "source_sha256": "0dffa5ba49eaab20a2f1b53c894cee9af841357df53e4d038a93c4c72194957a",
+    "recipe": "rim3",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "5dc8f26ca37ee02b631bc0ab8c3c0e969e7073217efe441a43e4d0d54bf7ec3e",
+    "last": {
+      "sector": "4",
+      "energy": "4062",
+      "lives": "5",
+      "sr_api_ms": "118515.15"
+    },
+    "last_xyz": [
+      -600.62573,
+      -284.69202,
+      -1124.9653
+    ],
+    "last_v": [
+      12.122738,
+      1.2366699,
+      -0.30431443
+    ]
+  },
+  {
+    "seed": "twPass0",
+    "sector": 3,
+    "path": "s3/twPass0.tas",
+    "description": "旧前缀第三盘侧沿",
+    "group": "rim",
+    "checked": "player-r3",
+    "frames": 33233,
+    "last_frame": 33232,
+    "active_last_frame": 32524,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ]
+    ],
+    "sha256": "74c00a151decdd52aba5d342095dd6e1ecbffa490b05664b3abdbc4005d71790",
+    "source_frames": 59548,
+    "source_sha256": "1093f2f5c0144215a3edd20aa791272295d5e65988b1a41d2e2db24c98270288",
+    "recipe": "",
+    "case": "twPassR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 33233,
+      "inputSHA": "74c00a151decdd52aba5d342095dd6e1ecbffa490b05664b3abdbc4005d71790",
+      "timer": {
+        "frames": 32319,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 33232,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26201,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ],
+          [
+            32507,
+            "pause"
+          ],
+          [
+            32653,
+            "unpause"
+          ],
+          [
+            32887,
+            "checkpoint_pre"
+          ],
+          [
+            32897,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 32319,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 30342,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 30342,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 32319,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 32319,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26201,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ],
+        [
+          32507,
+          "OnPauseLevel",
+          3724,
+          5
+        ],
+        [
+          32653,
+          "OnUnpauseLevel",
+          4064,
+          5
+        ],
+        [
+          32887,
+          "OnPreCheckpointReached",
+          4063,
+          5
+        ],
+        [
+          32897,
+          "OnPostCheckpointReached",
+          4063,
+          5
+        ]
+      ]
+    },
+    "trace_sha256": "c09f4e26bfd51c0692a78add4660fb5c35b5aed8082cd382986dab4ab4f7a36b",
+    "last": {
+      "sector": "4",
+      "energy": "4060",
+      "lives": "5",
+      "sr_api_ms": "119731.06"
+    },
+    "last_xyz": [
+      -566.3042,
+      -285.00995,
+      -1125.5
+    ],
+    "last_v": [
+      13.088936,
+      2.013953,
+      -0.10825352
+    ]
+  },
+  {
+    "seed": "ukPass0",
+    "sector": 3,
+    "path": "s3/ukPass0.tas",
+    "description": "兼容前缀过第三盘侧沿",
+    "group": "compat",
+    "checked": "player-r3",
+    "frames": 33240,
+    "last_frame": 33239,
+    "active_last_frame": 32527,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ],
+      [
+        32518,
+        32662
+      ]
+    ],
+    "sha256": "5cb745abab93e67d38231f4bf814d908ae43d971fb3eb0aa3d581a07707ab5c1",
+    "source_frames": 69962,
+    "source_sha256": "ee1ae85f07b1e8571e0d4b350c1b24c339945da81501c5a76fc99d242a1332ff",
+    "recipe": "rail-entry",
+    "case": "ukPassR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 33240,
+      "inputSHA": "5cb745abab93e67d38231f4bf814d908ae43d971fb3eb0aa3d581a07707ab5c1",
+      "timer": {
+        "frames": 32326,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 33239,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26195,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ],
+          [
+            32519,
+            "pause"
+          ],
+          [
+            32663,
+            "unpause"
+          ],
+          [
+            32906,
+            "checkpoint_pre"
+          ],
+          [
+            32916,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 32326,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 30349,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 30349,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 32326,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 32326,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26195,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ],
+        [
+          32519,
+          "OnPauseLevel",
+          3744,
+          5
+        ],
+        [
+          32663,
+          "OnUnpauseLevel",
+          4064,
+          5
+        ],
+        [
+          32906,
+          "OnPreCheckpointReached",
+          4062,
+          5
+        ],
+        [
+          32916,
+          "OnPostCheckpointReached",
+          4062,
+          5
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "7f5fcc03303fb18a8dab825f2fd857f30563f2946b873b34d11dbbcb75cffa4e",
+    "last": {
+      "sector": "4",
+      "energy": "4060",
+      "lives": "5",
+      "sr_api_ms": "119742.42"
+    },
+    "last_xyz": [
+      -567.1408,
+      -284.91498,
+      -1124.6921
+    ],
+    "last_v": [
+      11.037241,
+      0.22765882,
+      0.9759855
+    ]
+  },
+  {
+    "seed": "uemTug0",
+    "sector": 4,
+    "path": "s4/uemTug0.tas",
+    "description": "旧前缀早折返，已收 A、B",
+    "group": "fast4",
+    "checked": "player-r3",
+    "frames": 34230,
+    "last_frame": 34229,
+    "active_last_frame": 33521,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ]
+    ],
+    "sha256": "d9ef736c378b8e53d378016bdae0c0512284eae4a27cf38ba619f0ad54200af9",
+    "source_frames": 59548,
+    "source_sha256": "edbe1313d703ac9ae42c92f573d77ffe021c81461d414b204ce6169403d7c196",
+    "recipe": "fast-life",
+    "case": "uemPairR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 34230,
+      "inputSHA": "d9ef736c378b8e53d378016bdae0c0512284eae4a27cf38ba619f0ad54200af9",
+      "timer": {
+        "frames": 33316,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 34229,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26201,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ],
+          [
+            32507,
+            "pause"
+          ],
+          [
+            32653,
+            "unpause"
+          ],
+          [
+            32887,
+            "checkpoint_pre"
+          ],
+          [
+            32897,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 33316,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 31339,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 31339,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 33316,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 33316,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26201,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ],
+        [
+          32507,
+          "OnPauseLevel",
+          3724,
+          5
+        ],
+        [
+          32653,
+          "OnUnpauseLevel",
+          4064,
+          5
+        ],
+        [
+          32887,
+          "OnPreCheckpointReached",
+          4063,
+          5
+        ],
+        [
+          32897,
+          "OnPostCheckpointReached",
+          4063,
+          5
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ],
+        "physics": [
+          23552,
+          [
+            "-721.94324",
+            "-210.5295",
+            "-290.04663",
+            "0.2794441",
+            "2.3766415",
+            "-3.3200855",
+            "-721.94324",
+            "-210.5295",
+            "-290.04663",
+            "false"
+          ],
+          [
+            "-721.94324",
+            "-210.5295",
+            "-290.04663",
+            "0.27944407",
+            "2.3766418",
+            "-3.3200858",
+            "-721.94324",
+            "-210.5295",
+            "-290.04663",
+            "false"
+          ]
+        ],
+        "rotation": [
+          23552,
+          [
+            "-3.2135",
+            "-0.5633117",
+            "-1.1342624"
+          ],
+          [
+            "-3.2135",
+            "-0.56331176",
+            "-1.1342626"
+          ]
+        ],
+        "events": [
+          25594,
+          [
+            ""
+          ],
+          [
+            "OnCounterInactive"
+          ]
+        ],
+        "energy": [
+          25637,
+          [
+            "3214"
+          ],
+          [
+            "3215"
+          ]
+        ],
+        "lives": [
+          25858,
+          [
+            "5"
+          ],
+          [
+            "4"
+          ]
+        ],
+        "sector": [
+          32887,
+          [
+            "4"
+          ],
+          [
+            "3"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "2fa1418f7d1ef4c8551f85b22a356a4079cb0c720ff9ea5c5971f3315257e6e2",
+    "last": {
+      "sector": "4",
+      "energy": "4252",
+      "lives": "5",
+      "sr_api_ms": "123507.58"
+    },
+    "last_xyz": [
+      -503.67606,
+      -290.31534,
+      -1124.081
+    ],
+    "last_v": [
+      11.397262,
+      -5.0339675,
+      0.65413195
+    ]
+  },
+  {
+    "seed": "uzcTug0",
+    "sector": 4,
+    "path": "s4/uzcTug0.tas",
+    "description": "短折返缺 B，保留作对照",
+    "group": "miss",
+    "checked": "sample",
+    "frames": 34261,
+    "last_frame": 34260,
+    "active_last_frame": 33548,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ],
+      [
+        32518,
+        32662
+      ]
+    ],
+    "sha256": "8e18165a522a9cdd0a679f36ee70220a5eb4c6c4949806dce6d868aad110b2ce",
+    "source_frames": 69962,
+    "source_sha256": "532746ab184752b8b83ba86ea32e99d4d498eaef4ad7ae69c92d7ebb9b0a80ce",
+    "recipe": "pair-retry",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "c9efc7164e2c6e80a14d9cf834c68618d8a7e13b76b21bb5578951c2fcfc5b11",
+    "last": {
+      "sector": "4",
+      "energy": "4152",
+      "lives": "5",
+      "sr_api_ms": "123609.84"
+    },
+    "last_xyz": [
+      -503.67252,
+      -290.33633,
+      -1123.7747
+    ],
+    "last_v": [
+      10.970871,
+      -1.886485,
+      0.64788884
+    ]
+  },
+  {
+    "seed": "vcqTug0",
+    "sector": 4,
+    "path": "s4/vcqTug0.tas",
+    "description": "短折返局部重试，仍缺 B",
+    "group": "miss",
+    "checked": "sample",
+    "frames": 34267,
+    "last_frame": 34266,
+    "active_last_frame": 33554,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ],
+      [
+        32518,
+        32662
+      ]
+    ],
+    "sha256": "ab8f926506e32fefde79c2766b0b13ad925214d4e3a022fae3e4cbcc691c594a",
+    "source_frames": 69962,
+    "source_sha256": "532746ab184752b8b83ba86ea32e99d4d498eaef4ad7ae69c92d7ebb9b0a80ce",
+    "recipe": "pair-retry",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "103d575f9e63a4b242a2a38b1d3259b4255b492a46e280e477adbb1adf3b309f",
+    "last": {
+      "sector": "4",
+      "energy": "4152",
+      "lives": "5",
+      "sr_api_ms": "123632.58"
+    },
+    "last_xyz": [
+      -503.1862,
+      -290.3173,
+      -1123.7333
+    ],
+    "last_v": [
+      10.821561,
+      0.022631744,
+      0.8909471
+    ]
+  },
+  {
+    "seed": "uxmTug0",
+    "sector": 4,
+    "path": "s4/uxmTug0.tas",
+    "description": "兼容前缀已收第四节 A、B",
+    "group": "compat",
+    "checked": "player-r3",
+    "frames": 34277,
+    "last_frame": 34276,
+    "active_last_frame": 33564,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26194,
+        26456
+      ],
+      [
+        32518,
+        32662
+      ]
+    ],
+    "sha256": "0ef4262e0129a34f8fa4c20f7efce37ed750e89340192dd30519ea06bb796545",
+    "source_frames": 69962,
+    "source_sha256": "3e79a77c9a71e575b59bd369971a813fb42e3f708180dccd5bcd41f2d2207ec1",
+    "recipe": "rail-life",
+    "case": "uxmPairR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 34277,
+      "inputSHA": "0ef4262e0129a34f8fa4c20f7efce37ed750e89340192dd30519ea06bb796545",
+      "timer": {
+        "frames": 33363,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 34276,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26195,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ],
+          [
+            32519,
+            "pause"
+          ],
+          [
+            32663,
+            "unpause"
+          ],
+          [
+            32906,
+            "checkpoint_pre"
+          ],
+          [
+            32916,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 33363,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 31386,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 31386,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 33363,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 33363,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26195,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ],
+        [
+          32519,
+          "OnPauseLevel",
+          3744,
+          5
+        ],
+        [
+          32663,
+          "OnUnpauseLevel",
+          4064,
+          5
+        ],
+        [
+          32906,
+          "OnPreCheckpointReached",
+          4062,
+          5
+        ],
+        [
+          32916,
+          "OnPostCheckpointReached",
+          4062,
+          5
+        ]
+      ],
+      "comparison034": {
+        "timer": [
+          922,
+          [
+            "26.515152"
+          ],
+          [
+            "26.51515"
+          ]
+        ]
+      }
+    },
+    "trace_sha256": "f3e92d29366ed5a047f31beb687de7c82d0efb4007fb710a968276b378ea523e",
+    "last": {
+      "sector": "4",
+      "energy": "4252",
+      "lives": "5",
+      "sr_api_ms": "123670.45"
+    },
+    "last_xyz": [
+      -503.3346,
+      -290.36038,
+      -1124.3417
+    ],
+    "last_v": [
+      10.657594,
+      1.1813669,
+      -1.2157408
+    ]
+  },
+  {
+    "seed": "uenravhL30",
+    "sector": 4,
+    "path": "s4/uenravhL30.tas",
+    "description": "旧前缀双分接命球，已出跳台",
+    "group": "fast4",
+    "checked": "player-r3",
+    "frames": 35666,
+    "last_frame": 35665,
+    "active_last_frame": 34957,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ]
+    ],
+    "sha256": "6a72444fa814e77e0a9be224ed50b5d0a8d94f7bbe55b66f65f5ae74b9d0ab79",
+    "source_frames": 59548,
+    "source_sha256": "f8ba446a35848c7063bae5c135193cc3cb999ed8527f40da4f8ed3c3befe249f",
+    "recipe": "after-life",
+    "case": "uenLifeR3A",
+    "evidence": {
+      "mode": "r3",
+      "frames": 35666,
+      "inputSHA": "6a72444fa814e77e0a9be224ed50b5d0a8d94f7bbe55b66f65f5ae74b9d0ab79",
+      "timer": {
+        "frames": 34752,
+        "mismatches": 0,
+        "first": null
+      },
+      "agreement": {
+        "start": 914,
+        "last_common_frame": 35665,
+        "unpaired_rows": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            113,
+            "start_level"
+          ],
+          [
+            7493,
+            "pause"
+          ],
+          [
+            7643,
+            "unpause"
+          ],
+          [
+            7644,
+            "checkpoint_pre"
+          ],
+          [
+            7654,
+            "checkpoint_post"
+          ],
+          [
+            12177,
+            "pause"
+          ],
+          [
+            12333,
+            "unpause"
+          ],
+          [
+            12335,
+            "checkpoint_pre"
+          ],
+          [
+            12345,
+            "checkpoint_post"
+          ],
+          [
+            26201,
+            "pause"
+          ],
+          [
+            26457,
+            "unpause"
+          ],
+          [
+            32507,
+            "pause"
+          ],
+          [
+            32653,
+            "unpause"
+          ],
+          [
+            32887,
+            "checkpoint_pre"
+          ],
+          [
+            32897,
+            "checkpoint_post"
+          ]
+        ],
+        "rust_game_over": null,
+        "event_differences": [],
+        "scene": {
+          "samples": 34752,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "velocity": {
+          "samples": 32775,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "angular": {
+          "samples": 32775,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "energy": {
+          "samples": 34752,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        },
+        "lives": {
+          "samples": 34752,
+          "different": 0,
+          "missing": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "events": [
+        [
+          112,
+          "OnPostLoadLevel",
+          0,
+          0
+        ],
+        [
+          113,
+          "OnStartLevel",
+          0,
+          0
+        ],
+        [
+          916,
+          "OnCounterActive",
+          999,
+          3
+        ],
+        [
+          7493,
+          "OnPauseLevel",
+          1630,
+          3
+        ],
+        [
+          7643,
+          "OnUnpauseLevel",
+          2050,
+          3
+        ],
+        [
+          7644,
+          "OnPreCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          7654,
+          "OnPostCheckpointReached",
+          2050,
+          3
+        ],
+        [
+          12177,
+          "OnPauseLevel",
+          2615,
+          4
+        ],
+        [
+          12333,
+          "OnUnpauseLevel",
+          3115,
+          4
+        ],
+        [
+          12335,
+          "OnPreCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          12345,
+          "OnPostCheckpointReached",
+          3115,
+          4
+        ],
+        [
+          26201,
+          "OnPauseLevel",
+          3210,
+          5
+        ],
+        [
+          26457,
+          "OnUnpauseLevel",
+          3450,
+          5
+        ],
+        [
+          32507,
+          "OnPauseLevel",
+          3724,
+          5
+        ],
+        [
+          32653,
+          "OnUnpauseLevel",
+          4064,
+          5
+        ],
+        [
+          32887,
+          "OnPreCheckpointReached",
+          4063,
+          5
+        ],
+        [
+          32897,
+          "OnPostCheckpointReached",
+          4063,
+          5
+        ]
+      ]
+    },
+    "trace_sha256": "691b08ade7545c085881608c95a6219826b3135136bc6495cce6b2acc8a6b576",
+    "last": {
+      "sector": "4",
+      "energy": "4242",
+      "lives": "6",
+      "sr_api_ms": "128946.97"
+    },
+    "last_xyz": [
+      -393.81335,
+      -296.05862,
+      -1131.2998
+    ],
+    "last_v": [
+      14.666907,
+      0.26347083,
+      -1.1006091
+    ]
+  },
+  {
+    "seed": "vbaPath0",
+    "sector": 5,
+    "path": "s5/vbaPath0.tas",
+    "description": "第一颗螺旋分同向落层试验，未接通",
+    "group": "miss",
+    "checked": "sample",
+    "frames": 50634,
+    "last_frame": 50633,
+    "active_last_frame": 49773,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ],
+      [
+        41249,
+        41401
+      ]
+    ],
+    "sha256": "bc6ced541d1796bbde8aced8e6e340eef15145546c0efb9749761438ac888419",
+    "source_frames": 59548,
+    "source_sha256": "45aaf9ded0417bab9050eca95b5d238e16748038724f6397ab52204b279aadc0",
+    "recipe": "spiral-a",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "96d863b7f75b60ef486422126a483231f587f0b3dbb2142cafb7439cc039a861",
+    "last": {
+      "sector": "5",
+      "energy": "5789",
+      "lives": "6",
+      "sr_api_ms": "185068.19"
+    },
+    "last_xyz": [
+      337.9002,
+      -654.8608,
+      -613.2081
+    ],
+    "last_v": [
+      2.349311,
+      -10.6339245,
+      -5.0284133
+    ]
+  },
+  {
+    "seed": "tut50822Close",
+    "sector": 5,
+    "path": "s5/tut50822Close.tas",
+    "description": "少掉一圈反向回收，可拿分但出射较慢",
+    "group": "reverse",
+    "checked": "sample",
+    "frames": 51580,
+    "last_frame": 51579,
+    "active_last_frame": 50719,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ],
+      [
+        41249,
+        41401
+      ]
+    ],
+    "sha256": "bbd35aefc19cfd333de19e9374ee1b151df6ae1061ff47b34390af27d7581da7",
+    "source_frames": 59548,
+    "source_sha256": "f801b83f78eedc51254d43bc98ccae1d1e6d494689c46fdb4da1c3398ab56c51",
+    "recipe": "reverse",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "a8c2f9a6632da562463cba85f8aa66f2a80d553deae4857c9f37d0850c20695e",
+    "last": {
+      "sector": "5",
+      "energy": "5782",
+      "lives": "6",
+      "sr_api_ms": "188651.52"
+    },
+    "last_xyz": [
+      338.70728,
+      -634.6509,
+      -610.93024
+    ],
+    "last_v": [
+      -11.177102,
+      1.387835,
+      -3.0690382
+    ]
+  },
+  {
+    "seed": "tkSpan",
+    "sector": 5,
+    "path": "s5/tkSpan.tas",
+    "description": "正常双圈，第二颗螺旋分前的备选",
+    "group": "helix",
+    "checked": "sample",
+    "frames": 51820,
+    "last_frame": 51819,
+    "active_last_frame": 50959,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ],
+      [
+        41249,
+        41401
+      ]
+    ],
+    "sha256": "f828af73b42fdb7c356a50fec1dc61b9aac3aa91eb969aba2f2e0c2c7e1aa60e",
+    "source_frames": 59548,
+    "source_sha256": "d8457439f61f30b12c94fad8ade6d44766a0662407fe1c4b90cbc178e69fc624",
+    "recipe": "pace",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "7462db4a550849b664d11eb0d03297409dd12c3d4ed5c6057b632a8c11bfc170",
+    "last": {
+      "sector": "5",
+      "energy": "5781",
+      "lives": "6",
+      "sr_api_ms": "189560.61"
+    },
+    "last_xyz": [
+      337.27032,
+      -626.998,
+      -611.39935
+    ],
+    "last_v": [
+      -10.847946,
+      1.4768798,
+      -7.9799647
+    ]
+  },
+  {
+    "seed": "vbbPath0",
+    "sector": 5,
+    "path": "s5/vbbPath0.tas",
+    "description": "第二颗螺旋分同向落层试验，未接通",
+    "group": "miss",
+    "checked": "sample",
+    "frames": 52232,
+    "last_frame": 52231,
+    "active_last_frame": 51371,
+    "esc_pairs": [
+      [
+        7492,
+        7642
+      ],
+      [
+        12176,
+        12332
+      ],
+      [
+        26200,
+        26456
+      ],
+      [
+        32506,
+        32652
+      ],
+      [
+        41249,
+        41401
+      ]
+    ],
+    "sha256": "9540ff0517bd8ef9666230ef7e354d99c094b504c20229098332c7d5e930ea3e",
+    "source_frames": 59548,
+    "source_sha256": "8a296430f11713288039772bf0f929ceac3511c1eb72a2bc5589b260a600f557",
+    "recipe": "spiral-b",
+    "case": "",
+    "evidence": {},
+    "trace_sha256": "f84ec9a20eea2779132fff289129396ec508df5d1147a03b373e8ed5472aad39",
+    "last": {
+      "sector": "5",
+      "energy": "5877",
+      "lives": "6",
+      "sr_api_ms": "191121.2"
+    },
+    "last_xyz": [
+      338.62054,
+      -637.2894,
+      -613.2969
+    ],
+    "last_v": [
+      3.3263357,
+      -8.95378,
+      -2.3550472
+    ]
+  }
+]

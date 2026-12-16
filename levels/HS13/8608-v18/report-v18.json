@@ -1,0 +1,330 @@
+{
+  "file": "HS13-8608-264Hz-v18.tas",
+  "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+  "frames": 59548,
+  "frame_time_ms": 3.7878787517547607,
+  "score": 8608,
+  "energy": 6108,
+  "lives": 6,
+  "level_bonus": 1300,
+  "after_finish_energy_awarded": 240,
+  "sr_ms": 195829.546875,
+  "native_finish_sr_ms": 195821.96875,
+  "sim_counter_sr_ms": 195829.546875,
+  "counter_stop": 53475,
+  "shift_frames": 0,
+  "esc_pairs": [
+    [
+      7492,
+      7642
+    ],
+    [
+      12176,
+      12332
+    ],
+    [
+      26200,
+      26456
+    ],
+    [
+      32506,
+      32652
+    ],
+    [
+      41249,
+      41401
+    ]
+  ],
+  "excluded_frames": 860,
+  "events": [
+    {
+      "frame": 7654,
+      "active_frame": 7504,
+      "energy": 2050,
+      "lives": 3,
+      "sr_ms": 24958.333984375,
+      "split_ms": 24958.333984375,
+      "gain_over_v16": 95,
+      "sector_gain_over_v16": 95,
+      "gain_over_v17": 0,
+      "sector_gain_over_v17": 0
+    },
+    {
+      "frame": 12345,
+      "active_frame": 12039,
+      "energy": 3115,
+      "lives": 4,
+      "sr_ms": 42136.36328125,
+      "split_ms": 17178.029296875,
+      "gain_over_v16": 221,
+      "sector_gain_over_v16": 126,
+      "gain_over_v17": 10,
+      "sector_gain_over_v17": 10
+    },
+    {
+      "frame": 32899,
+      "active_frame": 32191,
+      "energy": 4063,
+      "lives": 5,
+      "sr_ms": 118469.6953125,
+      "split_ms": 76333.33203125,
+      "gain_over_v16": 445,
+      "sector_gain_over_v16": 224,
+      "gain_over_v17": 144,
+      "sector_gain_over_v17": 134
+    },
+    {
+      "frame": 41441,
+      "active_frame": 40581,
+      "energy": 5099,
+      "lives": 6,
+      "sr_ms": 150250.0,
+      "split_ms": 31780.3046875,
+      "gain_over_v16": 498,
+      "sector_gain_over_v16": 53,
+      "gain_over_v17": 264,
+      "sector_gain_over_v17": 120
+    },
+    {
+      "frame": 53472,
+      "active_frame": 52612,
+      "energy": 5868,
+      "lives": 6,
+      "sr_ms": 195821.96875,
+      "split_ms": 45571.96875,
+      "gain_over_v16": 545,
+      "sector_gain_over_v16": 47,
+      "gain_over_v17": 284,
+      "sector_gain_over_v17": 20
+    }
+  ],
+  "life_pickups": [
+    [
+      8459,
+      4,
+      [
+        -864.584351,
+        -81.8675537,
+        759.681335
+      ]
+    ],
+    [
+      23762,
+      5,
+      [
+        -725.25708,
+        -214.472702,
+        -304.603973
+      ]
+    ],
+    [
+      35153,
+      6,
+      [
+        -441.801392,
+        -291.257263,
+        -1106.9812
+      ]
+    ]
+  ],
+  "paper": {
+    "samples": 36988,
+    "max_speed": [
+      23.64330572035368,
+      8390
+    ],
+    "max_step": [
+      0.17909270544797823,
+      8389
+    ],
+    "max_change_in_velocity": [
+      21.25175655126896,
+      6882
+    ]
+  },
+  "gameplay_trace": "sprintRTX516R2Game",
+  "tracer_sha256": "dfe1d8ee7f114f3068930b9a77deb9a721196004e4e3ae861912babcbc2cb948",
+  "agreement": {
+    "start": 914,
+    "last_common_frame": 59546,
+    "unpaired_rows": [
+      0,
+      1
+    ],
+    "events": [
+      [
+        113,
+        "start_level"
+      ],
+      [
+        7493,
+        "pause"
+      ],
+      [
+        7643,
+        "unpause"
+      ],
+      [
+        7644,
+        "checkpoint_pre"
+      ],
+      [
+        7654,
+        "checkpoint_post"
+      ],
+      [
+        12177,
+        "pause"
+      ],
+      [
+        12333,
+        "unpause"
+      ],
+      [
+        12335,
+        "checkpoint_pre"
+      ],
+      [
+        12345,
+        "checkpoint_post"
+      ],
+      [
+        26201,
+        "pause"
+      ],
+      [
+        26457,
+        "unpause"
+      ],
+      [
+        32507,
+        "pause"
+      ],
+      [
+        32653,
+        "unpause"
+      ],
+      [
+        32889,
+        "checkpoint_pre"
+      ],
+      [
+        32899,
+        "checkpoint_post"
+      ],
+      [
+        41250,
+        "pause"
+      ],
+      [
+        41402,
+        "unpause"
+      ],
+      [
+        41433,
+        "checkpoint_pre"
+      ],
+      [
+        41441,
+        "checkpoint_post"
+      ],
+      [
+        53472,
+        "level_finish"
+      ]
+    ],
+    "rust_game_over": null,
+    "event_differences": [],
+    "scene": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "velocity": {
+      "samples": 51643,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "angular": {
+      "samples": 51643,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "energy": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "lives": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    }
+  },
+  "rule_runs": 2,
+  "native_frames": 59547,
+  "terminal_callback_only": true,
+  "native_stop": [
+    53474,
+    195829.546875,
+    0,
+    5868,
+    6
+  ],
+  "loader": "0.3.14",
+  "player": "0.3.9",
+  "plugin": "r2",
+  "timer_check": {
+    "frames": 58633,
+    "mismatches": 0,
+    "first": null
+  },
+  "isolated_focus_checks": 697,
+  "focus_hits": 0,
+  "native_settlement": [
+    "[12/16/2026 10:45:27.361] [TASSupport/INFO]: TAS score settlement complete.",
+    "[12/16/2026 10:45:27.361] [TASSupport/INFO]: TAS settled at 195829.547 ms with 6108 energy and 6 lives."
+  ],
+  "dependencies": {
+    "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+    "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+    "BuildingBlocks/physics_RT.dll": "e72e4afcfa5c33a7d3d27776137f8c997b3c52d89d8a8a4745f1ca21e45893ec",
+    "3D Entities/Level/Level_13.NMO": "f8422b4af8996ceb49fb7f8dd0c1fa3cb22139fab24291174657576b9fd46e9c",
+    "ModLoader/Mods/TASSupport.bmodp": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795"
+  },
+  "compatibility_034": {
+    "checked": 35218,
+    "first_difference": {
+      "physics": 23552,
+      "rotation": 23552,
+      "events": 25594,
+      "energy": 25637,
+      "lives": 25858,
+      "sector": 32889
+    },
+    "final": [
+      [
+        "4",
+        "4245",
+        "6",
+        ""
+      ],
+      [
+        "3",
+        "3183",
+        "0",
+        "OnGameOver"
+      ]
+    ]
+  }
+}

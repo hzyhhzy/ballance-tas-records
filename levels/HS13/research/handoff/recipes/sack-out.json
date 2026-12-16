@@ -1,0 +1,82 @@
+{
+  "sector": 3,
+  "description": "兼容线从沙袋后接长坡",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "spLate516",
+      "index": 0,
+      "seed": 666772,
+      "args": [
+        "flatmode",
+        "swapseg.py",
+        "spPass0",
+        "spThin",
+        "29158",
+        "spPass0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "guard": null,
+      "program": "swapseg",
+      "source": "spPass0",
+      "target": "spThin"
+    },
+    {
+      "batch": "spLate516",
+      "index": 1,
+      "seed": 666773,
+      "args": [
+        "flatmode",
+        "slopePack516.py",
+        "spThin",
+        "spSlopeA",
+        "29158",
+        "31026",
+        "3",
+        "132",
+        "292",
+        "12",
+        "171",
+        "466199",
+        "4",
+        "1.03",
+        "1067",
+        "1"
+      ],
+      "guard": null,
+      "program": "slopePack516",
+      "source": "spThin",
+      "target": "spSlopeA"
+    },
+    {
+      "batch": "spLate516",
+      "index": 2,
+      "seed": 666774,
+      "args": [
+        "flatmode",
+        "slopePack516.py",
+        "spSlopeA",
+        "spSlopeB",
+        "29182",
+        "31026",
+        "3",
+        "154",
+        "294",
+        "10",
+        "163",
+        "465685",
+        "4",
+        "1.03",
+        "1067",
+        "0"
+      ],
+      "guard": null,
+      "program": "slopePack516",
+      "source": "spSlopeA",
+      "target": "spSlopeB"
+    }
+  ]
+}

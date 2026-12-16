@@ -1,0 +1,105 @@
+{
+  "sector": 4,
+  "description": "兼容前缀双分后接命球跳台",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "uxmlLife516",
+      "index": 0,
+      "seed": 236994,
+      "args": [
+        "flatmode",
+        "track264.py",
+        "478",
+        "173",
+        "lip4.py",
+        "uxmTug0",
+        "uxmlravrtDLip",
+        "34240",
+        "34674",
+        "uxmTug",
+        "0",
+        "18"
+      ],
+      "guard": null,
+      "program": "lip4",
+      "source": "uxmTug0",
+      "target": "uxmlravrtDLip"
+    },
+    {
+      "batch": "uxmlLife516",
+      "index": 1,
+      "seed": 236995,
+      "args": [
+        "flatmode",
+        "track264.py",
+        "478",
+        "173",
+        "chanjump4.py",
+        "uxmlravrtDLip0",
+        "uxmlravrtDj0",
+        "34518",
+        "34944",
+        "uxmlravrtDLip",
+        "34828",
+        "0",
+        "21",
+        "0"
+      ],
+      "guard": null,
+      "program": "chanjump4",
+      "source": "uxmlravrtDLip0",
+      "target": "uxmlravrtDj0"
+    },
+    {
+      "batch": "uxmlLife516",
+      "index": 2,
+      "seed": 236996,
+      "args": [
+        "flatmode",
+        "track264.py",
+        "478",
+        "173",
+        "chanjump4.py",
+        "uxmlravrtDj00",
+        "uxmlravrtDj1",
+        "34626",
+        "34944",
+        "uxmlravrtDj0",
+        "34828",
+        "1",
+        "21",
+        "0"
+      ],
+      "guard": null,
+      "program": "chanjump4",
+      "source": "uxmlravrtDj00",
+      "target": "uxmlravrtDj1"
+    },
+    {
+      "batch": "uxmlLife516",
+      "index": 3,
+      "seed": 236997,
+      "args": [
+        "flatmode",
+        "track264.py",
+        "478",
+        "173",
+        "chanjump4.py",
+        "uxmlravrtDj10",
+        "uxmlravrtDj2",
+        "34714",
+        "34944",
+        "uxmlravrtDj1",
+        "34828",
+        "2",
+        "21",
+        "0"
+      ],
+      "guard": null,
+      "program": "chanjump4",
+      "source": "uxmlravrtDj10",
+      "target": "uxmlravrtDj2"
+    }
+  ]
+}

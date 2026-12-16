@@ -1,0 +1,28 @@
+{
+  "sector": 2,
+  "description": "复现第二盘点侧沿实验",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "uhBowl516",
+      "index": 0,
+      "seed": 570284,
+      "args": [
+        "flatmode",
+        "bowlTrack516.py",
+        "sprintRTX516",
+        "uhPass",
+        "2",
+        "39",
+        "216",
+        "570284",
+        "-32",
+        "2"
+      ],
+      "guard": null,
+      "program": "bowlTrack516",
+      "source": "sprintRTX516",
+      "target": "uhPass"
+    }
+  ]
+}

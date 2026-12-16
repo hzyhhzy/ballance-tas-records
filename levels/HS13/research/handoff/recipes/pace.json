@@ -1,0 +1,30 @@
+{
+  "sector": 5,
+  "description": "正常双圈，重放第二颗分前的螺旋搜索",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "tkPace516",
+      "index": 0,
+      "seed": 45378,
+      "args": [
+        "flatmode",
+        "spiralPace516.py",
+        "tcFwd50",
+        "tkSpan",
+        "50796",
+        "51820",
+        "118",
+        "280",
+        "183",
+        "16",
+        "7",
+        "45378"
+      ],
+      "guard": null,
+      "program": "spiralPace516",
+      "source": "tcFwd50",
+      "target": "tkSpan"
+    }
+  ]
+}

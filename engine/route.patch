@@ -1,0 +1,522 @@
+--- a/tools/search/src/bin/relay38.rs
++++ b/tools/search/src/bin/relay38.rs
+@@ -57,7 +57,7 @@
+     stop_at_gate: Option<Gate>,
+     #[serde(default)]
+     sample_gates: Vec<Gate>,
+-    trace_from: Option<usize>,
++    trace_from: Option<usize>, trace_stride: Option<usize>,
+     #[serde(default)]
+     witness: bool,
+     #[serde(default)]
+@@ -67,6 +67,7 @@
+ #[derive(Deserialize)]
+ #[serde(untagged)]
+ enum Command {
++    Reset { recording_path: String, from_frame: usize },
+     Batch(Vec<Candidate>),
+     Siblings {
+         prefix: usize,
+@@ -92,11 +93,11 @@
+         let frames = self.recording.frames();
+         let mut keys: Vec<_> = frames[start..end].iter().map(|f| f.keys.0 as u8).collect();
+         for &[a, b, bits] in ranges {
+-            if a < start || b < a || b > frames.len() || bits > 15 {
++            if a < start || b < a || b > frames.len() || bits > 511 || (16..256).contains(&bits) {
+                 return Err("invalid direction override".into());
+             }
+             for key in &mut keys[a.min(end) - start..b.min(end) - start] {
+-                *key = (*key & 0xf0) | bits as u8;
++                *key = if bits >= 256 { bits as u8 } else { (*key & 0xf0) | bits as u8 };
+             }
+         }
+         Ok(keys)
+@@ -202,12 +203,14 @@
+             input.delta = frame.delta;
+             last_input.clone_from(&input);
+ 
+-            if needs_per_frame_observation {
++            let needs_sample = candidate.trace_from.is_some_and(|first| index >= first && (index-first)%candidate.trace_stride.unwrap_or(1).max(1)==0);
++            let gates = candidate.stop_at_gate.is_some() || candidate.gate_after_checkpoint.is_some() || samples.len()<candidate.sample_gates.len();
++            if needs_per_frame_observation && (needs_sample || gates) {
+                 sim.step_with_observation(&input, ObservationMode::Gameplay)?;
+                 steps += 1;
+                 let events = sim.hooks().frame_events();
+                 let obs = sim.observation().ok_or("missing observation")?;
+-                if candidate.trace_from.is_some_and(|first| index >= first) {
++                if candidate.trace_from.is_some_and(|first| index >= first && (index-first)%candidate.trace_stride.unwrap_or(1).max(1)==0) {
+                     let level = obs
+                         .world
+                         .as_ref()
+@@ -327,7 +330,7 @@
+                 .filter(|c| Some(c.key.a) == player || Some(c.key.b) == player)
+                 .map(|c| json!([c.key.a, c.key.b, c.point, c.normal, c.normal_impulse]))
+                 .collect();
+-            let bodies: Vec<_> = candidate
++            let mut bodies: Vec<_> = candidate
+                 .witness_bodies
+                 .iter()
+                 .map(|&id| {
+@@ -343,6 +346,7 @@
+                     ])
+                 })
+                 .collect();
++            if candidate.witness_bodies.contains(&0) { bodies.extend(world.movable_bodies().map(|b| json!([b.id,[b.origin(),b.velocity]]))); }
+             result["witness"] = json!({
+                 "psi": world.progress().psi_steps,
+                 "kind": level.ball_kind,
+@@ -400,6 +404,142 @@
+     }
+ }
+ 
++
++use std::{collections::HashMap, sync::OnceLock};
++type Snap = SimulationCheckpoint<SearchTracker>;
++const SEG: usize = 48;
++const CAP: usize = 256;
++struct Node {
++    last: u64,
++    uses: usize,
++    snap: OnceLock<(Snap, Vec<Value>)>,
++}
++#[derive(Default)]
++struct Bank {
++    items: HashMap<Vec<u8>, Node>,
++    age: u64,
++    counted: u64,
++    reuse: u64,
++    schedule: Option<(Option<usize>,usize)>,
++}
++impl Bank {
++    fn note(&mut self, seqs: &[Vec<u8>]) {
++        self.age += 1;
++        let mut counter: HashMap<&[u8], usize> = HashMap::new();
++        for seq in seqs {
++            for i in (SEG..=seq.len()).step_by(SEG) {
++                *counter.entry(&seq[..i]).or_default() += 1;
++            }
++        }
++        // Only exact, byte-for-byte input prefixes of the same base checkpoint count.
++        for (key,n) in counter {
++            if let Some(node)=self.items.get_mut(key) {
++                node.uses = n + node.uses / 2;
++                node.last = self.age;
++            } else if n>=2 {
++                self.items.insert(key.to_vec(),Node{last:self.age,uses:n,snap:OnceLock::new()});
++            }
++        }
++        if self.items.len()>CAP {
++            let mut ranked:Vec<_>=self.items.iter().map(|(k,n)|{
++                (n.last, n.uses.min(30)*2+usize::from(n.snap.get().is_some()), k.len(), k.clone())
++            }).collect();
++            ranked.sort_unstable();
++            for (_,_,_,k) in ranked.into_iter().take(self.items.len()-CAP) {
++                self.items.remove(&k);
++            }
++        }
++    }
++    fn seq(shared:&SharedPrefix, start:usize, c:&Candidate) -> Vec<u8> {
++        if !c.omit.is_empty() || c.stop_at_checkpoint || c.stop_at_gate.is_some()
++           || c.gate_after_checkpoint.is_some() || !c.sample_gates.is_empty() {return vec![]}
++        let end=c.limit.unwrap_or(shared.recording.frames().len());
++        if end<=start+SEG || end>shared.recording.frames().len(){return vec![]}
++        let last=(end-1).min(start+2304);
++        if last<start+SEG{return vec![]}
++        let avail=(last-start)/SEG*SEG;
++        shared.edited_keys(start,start+avail,&c.ranges).unwrap_or_default()
++    }
++    fn evaluate(&mut self, shared:&SharedPrefix, checkpoint:&Snap, start:usize, batch:Vec<Candidate>) -> Vec<Value> {
++        if batch.len()<6{return shared.evaluate_batch(checkpoint,start,batch)}
++        let schedule=(batch[0].trace_from, batch[0].trace_stride.unwrap_or(1).max(1));
++        if batch.iter().any(|c| (c.trace_from,c.trace_stride.unwrap_or(1).max(1)) != schedule) {
++            return shared.evaluate_batch(checkpoint,start,batch)
++        }
++        if self.schedule!=Some(schedule) {
++            self.items.clear();
++            self.schedule=Some(schedule);
++        }
++        let seqs:Vec<_>=batch.iter().map(|c|Self::seq(shared,start,c)).collect();
++        self.note(&seqs);
++        let items=&self.items;
++        let results:Vec<_>=batch.into_par_iter().zip(seqs.into_par_iter()).with_min_len(3)
++        .map_init(||None::<Simulation<SearchTracker>>, |worker,(mut c,seq)|{
++            let mut skip=0;
++            let mut base=checkpoint;
++            let mut head_trace:&[Value]=&[];
++            let mut upper=0;
++            for i in (SEG..=seq.len()).step_by(SEG){
++                if let Some(node)=items.get(&seq[..i]){
++                    upper=i;
++                    if let Some((s,ts))=node.snap.get(){skip=i;base=s;head_trace=ts;}
++                }
++            }
++            let value=(||->Result<Value>{
++                if let Some(sim)=worker.as_mut(){sim.restore_checkpoint(base)?}
++                else{*worker=Some(base.clone_simulation()?)}
++                let sim=worker.as_mut().unwrap();
++                let mut advanced=skip;
++                let mut history=head_trace.to_vec();
++                if skip<upper{
++                    let mut input=shared.controls[0].clone();
++                    for (idx,&bits) in seq[skip..upper].iter().enumerate(){
++                        let i=skip+idx;
++                        input.clone_from(&shared.controls[bits as usize]);
++                        input.delta=shared.recording.frames()[start+i].delta;
++                        let index=start+i;
++                        if schedule.0.is_some_and(|first| index >= first && (index-first)%schedule.1==0) {
++                            sim.step_with_observation(&input, ObservationMode::Gameplay)?;
++                            let obs=sim.observation().ok_or("missing observation")?;
++                            let level=obs.world.as_ref().and_then(|w| w.level.as_ref()).ok_or("missing level in trace")?;
++                            history.push(json!([index,obs.ball,level.sector,level.score,level.lives,level.ball_kind]));
++                        } else {
++                            sim.step_headless(&input)?;
++                        }
++                        if sim.hooks().frame_events().intersects(FrameEventFlags::FINISH_REACHED.union(FrameEventFlags::GAME_OVER)) {
++                            sim.restore_checkpoint(checkpoint)?;
++                            return shared.evaluate(sim,start,c)
++                        }
++                        advanced=i+1;
++                        if advanced%SEG==0 && let Some(node)=items.get(&seq[..advanced]){
++                            let _=node.snap.get_or_init(||(sim.checkpoint().expect("valid search snapshot"),history.clone()));
++                        }
++                    }
++                }
++                let head=start+advanced;
++                if advanced>0{
++                    c.ranges.retain(|r|r[1]>head);
++                    for r in &mut c.ranges {r[0]=r[0].max(head)}
++                }
++                let mut ans=shared.evaluate(sim,head,c)?;
++                if advanced>0{ans["steps"]=json!(advanced+ans["steps"].as_u64().unwrap() as usize);}
++                if !history.is_empty() {
++                    let tail=ans["trace"].as_array_mut().ok_or("missing trace tail")?;
++                    history.append(tail);
++                    *tail=history;
++                }
++                Ok(ans)
++            })().unwrap_or_else(|e|json!({"error":e.to_string()}));
++            (value,skip)
++        }).collect();
++        results.into_iter().map(|(v,n)|{
++            self.reuse+=n as u64;
++            self.counted+=v["steps"].as_u64().unwrap_or(0);
++            v
++        }).collect()
++    }
++}
++
+ fn emit_results(results: &[Value]) -> Result<()> {
+     let mut output = io::stdout().lock();
+     for result in results {
+@@ -474,21 +614,62 @@
+             })
+             .collect(),
+     )?;
+-    let shared = SharedPrefix {
++    let mut shared = SharedPrefix {
+         level: level_number,
+         rewards,
+         recording,
+         controls: palette.inputs(bindings, semantics).collect(),
+     };
+-    shared.advance(&mut sim, 0, start, &[])?;
++    // Only snapshots taken on the unedited recording enter this list.
++    // Advance and candidate batches operate on separate temporary branches.
++    let mut roots: Vec<(usize,Snap)> = vec![(0,sim.checkpoint()?)];
++    let mut steps_saved: usize=0;
++    let mut resets:usize=0;
++    let mut done=0;
++    while done < start {
++        let target=((done/768+1)*768).min(start);
++        shared.advance(&mut sim,done,target,&[])?;
++        done=target;
++        roots.push((done,sim.checkpoint()?));
++    }
+     let mut checkpoint = sim.checkpoint()?;
+ 
++    let mut bank=Bank::default();
+     println!("READY");
+     io::stdout().flush()?;
+     for line in io::stdin().lock().lines() {
+         match serde_json::from_str::<Command>(&line?)? {
++            Command::Reset {recording_path,from_frame} => {
++                let updated=Recording::decode(&std::fs::read(recording_path)?)?;
++                if from_frame>=updated.frames().len(){return Err("empty continuation".into());}
++                let equal=shared.recording.frames().iter().zip(updated.frames()).take(from_frame)
++                    .take_while(|(a,b)|a.keys.0==b.keys.0 && a.delta.millis().to_bits()==b.delta.millis().to_bits()).count();
++                while roots.last().unwrap().0>equal {roots.pop();}
++                let (base,old)=roots.last().unwrap();
++                let mut t=*base;
++                steps_saved+=t;
++                resets+=1;
++                sim.restore_checkpoint(old)?;
++                shared.recording=updated;
++                while t<from_frame {
++                    let next=((t/768+1)*768).min(from_frame);
++                    shared.advance(&mut sim,t,next,&[])?;
++                    t=next;
++                    roots.push((t,sim.checkpoint()?));
++                }
++                if roots.len()>160{
++                    let first=roots.len()-38;
++                    let mut i=0;
++                    roots.retain(|(n,_)|{let keep= i>=first || *n%768==0;i+=1;keep});
++                }
++                bank=Bank::default();
++                start=from_frame;
++                checkpoint=sim.checkpoint()?;
++                println!("READY");
++                io::stdout().flush()?;
++            }
+             Command::Batch(batch) => {
+-                let results = shared.evaluate_batch(&checkpoint, start, batch);
++                let results = bank.evaluate(&shared, &checkpoint, start, batch);
+                 emit_results(&results)?;
+             }
+             Command::Siblings {
+@@ -505,6 +686,7 @@
+             Command::Advance { advance, ranges } => {
+                 sim.restore_checkpoint(&checkpoint)?;
+                 shared.advance(&mut sim, start, advance, &ranges)?;
++                bank=Bank::default();
+                 start = advance;
+                 checkpoint = sim.checkpoint()?;
+                 println!("READY");
+@@ -512,5 +694,7 @@
+             }
+         }
+     }
++    if std::env::var_os("HS_BANK_REPORT").is_some(){eprintln!("relay reused {} prefix frames across {} resets",steps_saved,resets);}
++    if std::env::var_os("HS_BANK_REPORT").is_some(){eprintln!("cached {} of {} frames, {} snapshots",bank.reuse,bank.counted,bank.items.len());}
+     Ok(())
+ }
+--- a/tools/search/src/bin/cached.rs
++++ b/tools/search/src/bin/cached.rs
+@@ -57,7 +57,7 @@
+     stop_at_gate: Option<Gate>,
+     #[serde(default)]
+     sample_gates: Vec<Gate>,
+-    trace_from: Option<usize>,
++    trace_from: Option<usize>, trace_stride: Option<usize>,
+     #[serde(default)]
+     witness: bool,
+     #[serde(default)]
+@@ -92,11 +92,11 @@
+         let frames = self.recording.frames();
+         let mut keys: Vec<_> = frames[start..end].iter().map(|f| f.keys.0 as u8).collect();
+         for &[a, b, bits] in ranges {
+-            if a < start || b < a || b > frames.len() || bits > 15 {
++            if a < start || b < a || b > frames.len() || bits > 511 || (16..256).contains(&bits) {
+                 return Err("invalid direction override".into());
+             }
+             for key in &mut keys[a.min(end) - start..b.min(end) - start] {
+-                *key = (*key & 0xf0) | bits as u8;
++                *key = if bits >= 256 { bits as u8 } else { (*key & 0xf0) | bits as u8 };
+             }
+         }
+         Ok(keys)
+@@ -202,12 +202,14 @@
+             input.delta = frame.delta;
+             last_input.clone_from(&input);
+ 
+-            if needs_per_frame_observation {
++            let needs_sample = candidate.trace_from.is_some_and(|first| index >= first && (index-first)%candidate.trace_stride.unwrap_or(1).max(1)==0);
++            let gates = candidate.stop_at_gate.is_some() || candidate.gate_after_checkpoint.is_some() || samples.len()<candidate.sample_gates.len();
++            if needs_per_frame_observation && (needs_sample || gates) {
+                 sim.step_with_observation(&input, ObservationMode::Gameplay)?;
+                 steps += 1;
+                 let events = sim.hooks().frame_events();
+                 let obs = sim.observation().ok_or("missing observation")?;
+-                if candidate.trace_from.is_some_and(|first| index >= first) {
++                if candidate.trace_from.is_some_and(|first| index >= first && (index-first)%candidate.trace_stride.unwrap_or(1).max(1)==0) {
+                     let level = obs
+                         .world
+                         .as_ref()
+@@ -327,7 +329,7 @@
+                 .filter(|c| Some(c.key.a) == player || Some(c.key.b) == player)
+                 .map(|c| json!([c.key.a, c.key.b, c.point, c.normal, c.normal_impulse]))
+                 .collect();
+-            let bodies: Vec<_> = candidate
++            let mut bodies: Vec<_> = candidate
+                 .witness_bodies
+                 .iter()
+                 .map(|&id| {
+@@ -343,6 +345,7 @@
+                     ])
+                 })
+                 .collect();
++            if candidate.witness_bodies.contains(&0) { bodies.extend(world.movable_bodies().map(|b| json!([b.id,[b.origin(),b.velocity]]))); }
+             result["witness"] = json!({
+                 "psi": world.progress().psi_steps,
+                 "kind": level.ball_kind,
+@@ -400,6 +403,118 @@
+     }
+ }
+ 
++
++use std::{collections::HashMap, sync::OnceLock};
++type Snap = SimulationCheckpoint<SearchTracker>;
++const SEG: usize = 72;
++const CAP: usize = 144;
++struct Node {
++    last: u64,
++    uses: usize,
++    snap: OnceLock<Snap>,
++}
++#[derive(Default)]
++struct Bank {
++    items: HashMap<Vec<u8>, Node>,
++    age: u64,
++    counted: u64,
++    reuse: u64,
++}
++impl Bank {
++    fn note(&mut self, seqs: &[Vec<u8>]) {
++        self.age += 1;
++        let mut counter: HashMap<&[u8], usize> = HashMap::new();
++        for seq in seqs {
++            for i in (SEG..=seq.len()).step_by(SEG) {
++                *counter.entry(&seq[..i]).or_default() += 1;
++            }
++        }
++        // Only exact, byte-for-byte input prefixes of the same base checkpoint count.
++        for (key,n) in counter {
++            if let Some(node)=self.items.get_mut(key) {
++                node.uses = n + node.uses / 2;
++                node.last = self.age;
++            } else if n>=2 {
++                self.items.insert(key.to_vec(),Node{last:self.age,uses:n,snap:OnceLock::new()});
++            }
++        }
++        if self.items.len()>CAP {
++            let mut ranked:Vec<_>=self.items.iter().map(|(k,n)|{
++                (n.last, n.uses.min(30)*2+usize::from(n.snap.get().is_some()), k.len(), k.clone())
++            }).collect();
++            ranked.sort_unstable();
++            for (_,_,_,k) in ranked.into_iter().take(self.items.len()-CAP) {
++                self.items.remove(&k);
++            }
++        }
++    }
++    fn seq(shared:&SharedPrefix, start:usize, c:&Candidate) -> Vec<u8> {
++        if !c.omit.is_empty() || c.stop_at_checkpoint || c.stop_at_gate.is_some()
++           || c.gate_after_checkpoint.is_some() || !c.sample_gates.is_empty() {return vec![]}
++        let end=c.limit.unwrap_or(shared.recording.frames().len());
++        if end<=start+SEG || end>shared.recording.frames().len(){return vec![]}
++        let last=(end-1).min(c.trace_from.unwrap_or(end)).min(start+2304);
++        if last<start+SEG{return vec![]}
++        let avail=(last-start)/SEG*SEG;
++        shared.edited_keys(start,start+avail,&c.ranges).unwrap_or_default()
++    }
++    fn evaluate(&mut self, shared:&SharedPrefix, checkpoint:&Snap, start:usize, batch:Vec<Candidate>) -> Vec<Value> {
++        if batch.len()<6{return shared.evaluate_batch(checkpoint,start,batch)}
++        let seqs:Vec<_>=batch.iter().map(|c|Self::seq(shared,start,c)).collect();
++        self.note(&seqs);
++        let items=&self.items;
++        let results:Vec<_>=batch.into_par_iter().zip(seqs.into_par_iter()).with_min_len(3)
++        .map_init(||None::<Simulation<SearchTracker>>, |worker,(mut c,seq)|{
++            let mut skip=0;
++            let mut base=checkpoint;
++            let mut upper=0;
++            for i in (SEG..=seq.len()).step_by(SEG){
++                if let Some(node)=items.get(&seq[..i]){
++                    upper=i;
++                    if let Some(s)=node.snap.get(){skip=i;base=s;}
++                }
++            }
++            let value=(||->Result<Value>{
++                if let Some(sim)=worker.as_mut(){sim.restore_checkpoint(base)?}
++                else{*worker=Some(base.clone_simulation()?)}
++                let sim=worker.as_mut().unwrap();
++                let mut advanced=skip;
++                if skip<upper{
++                    let mut input=shared.controls[0].clone();
++                    for (idx,&bits) in seq[skip..upper].iter().enumerate(){
++                        let i=skip+idx;
++                        input.clone_from(&shared.controls[bits as usize]);
++                        input.delta=shared.recording.frames()[start+i].delta;
++                        sim.step_headless(&input)?;
++                        if sim.hooks().frame_events().intersects(FrameEventFlags::FINISH_REACHED.union(FrameEventFlags::GAME_OVER)) {
++                            sim.restore_checkpoint(checkpoint)?;
++                            return shared.evaluate(sim,start,c)
++                        }
++                        advanced=i+1;
++                        if advanced%SEG==0 && let Some(node)=items.get(&seq[..advanced]){
++                            let _=node.snap.get_or_init(||sim.checkpoint().expect("valid search snapshot"));
++                        }
++                    }
++                }
++                let head=start+advanced;
++                if advanced>0{
++                    c.ranges.retain(|r|r[1]>head);
++                    for r in &mut c.ranges {r[0]=r[0].max(head)}
++                }
++                let mut ans=shared.evaluate(sim,head,c)?;
++                if advanced>0{ans["steps"]=json!(advanced+ans["steps"].as_u64().unwrap() as usize);}
++                Ok(ans)
++            })().unwrap_or_else(|e|json!({"error":e.to_string()}));
++            (value,skip)
++        }).collect();
++        results.into_iter().map(|(v,n)|{
++            self.reuse+=n as u64;
++            self.counted+=v["steps"].as_u64().unwrap_or(0);
++            v
++        }).collect()
++    }
++}
++
+ fn emit_results(results: &[Value]) -> Result<()> {
+     let mut output = io::stdout().lock();
+     for result in results {
+@@ -483,12 +598,13 @@
+     shared.advance(&mut sim, 0, start, &[])?;
+     let mut checkpoint = sim.checkpoint()?;
+ 
++    let mut bank=Bank::default();
+     println!("READY");
+     io::stdout().flush()?;
+     for line in io::stdin().lock().lines() {
+         match serde_json::from_str::<Command>(&line?)? {
+             Command::Batch(batch) => {
+-                let results = shared.evaluate_batch(&checkpoint, start, batch);
++                let results = bank.evaluate(&shared, &checkpoint, start, batch);
+                 emit_results(&results)?;
+             }
+             Command::Siblings {
+@@ -505,6 +621,7 @@
+             Command::Advance { advance, ranges } => {
+                 sim.restore_checkpoint(&checkpoint)?;
+                 shared.advance(&mut sim, start, advance, &ranges)?;
++                bank=Bank::default();
+                 start = advance;
+                 checkpoint = sim.checkpoint()?;
+                 println!("READY");
+@@ -512,5 +629,6 @@
+             }
+         }
+     }
++    if std::env::var_os("HS_BANK_REPORT").is_some(){eprintln!("cached {} of {} frames, {} snapshots",bank.reuse,bank.counted,bank.items.len());}
+     Ok(())
+ }
+--- a/tools/search/src/bin/hs13_clock.rs
++++ b/tools/search/src/bin/hs13_clock.rs
+@@ -36,7 +36,7 @@
+         assets, cfg, level, runtime, PlayMinionMode::Original,
+     )?;
+     let mut out = BufWriter::new(File::create(&args[2])?);
+-    writeln!(out, "frame,scene_x,scene_y,scene_z,vel_x,vel_y,vel_z,core_x,core_y,core_z,sleeping,sector,energy,lives,events,ang_vel_x,ang_vel_y,ang_vel_z")?;
++    writeln!(out, "frame,scene_x,scene_y,scene_z,vel_x,vel_y,vel_z,core_x,core_y,core_z,sleeping,sector,energy,lives,events,ang_vel_x,ang_vel_y,ang_vel_z,sr_api_ms")?;
+     let inputs = movie.inputs(KeyBindings::default(), KeyboardSemantics::LegacyHeldOnly);
+     for (i, input) in inputs.take(limit).enumerate() {
+         let obs = sim.step_with_observation(&input, ObservationMode::Gameplay)?;
+@@ -71,8 +71,8 @@
+         for v in vals {
+             write!(out, ",{v:?}")?;
+         }
+-        writeln!(out, ",{sleeping},{sector},{energy},{lives},{events},{:?},{:?},{:?}",
+-                 angular[0], angular[1], angular[2])?;
++        writeln!(out, ",{sleeping},{sector},{energy},{lives},{events},{:?},{:?},{:?},{:?}",
++                 angular[0], angular[1], angular[2], sim.hooks().timer_state().sr_api_ms)?;
+         if events.contains("OnPreEndLevel") || events.contains("OnGameOver") {
+             break;
+         }

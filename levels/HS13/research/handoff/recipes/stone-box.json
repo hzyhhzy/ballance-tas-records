@@ -1,0 +1,126 @@
+{
+  "sector": 3,
+  "description": "从 uzcMove00 继续推箱变纸",
+  "start": 1,
+  "steps": [
+    {
+      "batch": "uzcMoves516",
+      "index": 0,
+      "seed": 248883,
+      "args": [
+        "flatmode",
+        "bare264.py",
+        "43",
+        "187",
+        "pushStart516.py",
+        "uzcRock0",
+        "uzcMove0",
+        "20391",
+        "20808",
+        "21584",
+        "-",
+        "4",
+        "23"
+      ],
+      "guard": null,
+      "program": "pushStart516",
+      "source": "uzcRock0",
+      "target": "uzcMove0"
+    },
+    {
+      "batch": "uzcMoves516",
+      "index": 1,
+      "seed": 248884,
+      "args": [
+        "flatmode",
+        "bare264.py",
+        "43",
+        "187",
+        "pushStart516.py",
+        "uzcMove00",
+        "uzcMove1",
+        "20391",
+        "20911",
+        "21557",
+        "uzcMove0",
+        "6",
+        "23"
+      ],
+      "guard": null,
+      "program": "pushStart516",
+      "source": "uzcMove00",
+      "target": "uzcMove1"
+    },
+    {
+      "batch": "uzcMoves516",
+      "index": 2,
+      "seed": 248885,
+      "args": [
+        "flatmode",
+        "bare264.py",
+        "43",
+        "187",
+        "pushStart516.py",
+        "uzcMove10",
+        "uzcMove2",
+        "20391",
+        "21022",
+        "21537",
+        "uzcMove1",
+        "6",
+        "23"
+      ],
+      "guard": null,
+      "program": "pushStart516",
+      "source": "uzcMove10",
+      "target": "uzcMove2"
+    },
+    {
+      "batch": "uzcMoves516",
+      "index": 3,
+      "seed": 248886,
+      "args": [
+        "flatmode",
+        "bare264.py",
+        "43",
+        "187",
+        "pushStart516.py",
+        "uzcMove20",
+        "uzcMove3",
+        "20391",
+        "21103",
+        "21533",
+        "uzcMove2",
+        "7",
+        "23"
+      ],
+      "guard": null,
+      "program": "pushStart516",
+      "source": "uzcMove20",
+      "target": "uzcMove3"
+    },
+    {
+      "batch": "uzcMoves516",
+      "index": 4,
+      "seed": 248887,
+      "args": [
+        "flatmode",
+        "padcarry516.py",
+        "uzcMove30",
+        "uzcPaper",
+        "21331",
+        "22305",
+        "gdZip30",
+        "22203",
+        "2050",
+        "1",
+        "1",
+        "9"
+      ],
+      "guard": null,
+      "program": "padcarry516",
+      "source": "uzcMove30",
+      "target": "uzcPaper"
+    }
+  ]
+}

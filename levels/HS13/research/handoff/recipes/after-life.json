@@ -1,0 +1,34 @@
+{
+  "sector": 4,
+  "description": "旧前缀第四节出跳台后接旋转机关",
+  "start": 0,
+  "steps": [
+    {
+      "batch": "uenArmSpeed516",
+      "index": 0,
+      "seed": 325729,
+      "args": [
+        "flatmode",
+        "armPack516.py",
+        "uenravhL30",
+        "uenaArm2",
+        "35626",
+        "36642",
+        "4",
+        "112",
+        "262",
+        "10",
+        "170",
+        "325729",
+        "4",
+        "-0.12",
+        "-286",
+        "1"
+      ],
+      "guard": null,
+      "program": "armPack516",
+      "source": "uenravhL30",
+      "target": "uenaArm2"
+    }
+  ]
+}

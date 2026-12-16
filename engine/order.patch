@@ -1,0 +1,54 @@
+--- a/ballance-physics/src/world/mod.rs
++++ b/ballance-physics/src/world/mod.rs
+@@ -396,7 +396,7 @@
+             Body {
+                 id,
+                 creation_epoch: next_body_epoch(),
+-                entity_address: id,
++                entity_address: hs13_test_order(id),
+                 query_stamp: None,
+                 query_quiet: false,
+                 query_revision: 0,
+@@ -1001,3 +1001,28 @@
+         self.record(WorldCommand::ResetClock);
+     }
+ }
++
++// Offline sensitivity-only test. Alternate the relative identity order at body construction.
++// The sphere ordering key is used by the three existing native collision-order comparisons.
++// No direction, contact geometry, game state or next-frame patch is introduced.
++fn hs13_test_order(id:u32)->u32{
++    use std::sync::OnceLock;
++    static CHANNEL:OnceLock<(u32,Vec<(u32,u32)>)> = OnceLock::new();
++    let (seed,overrides) = CHANNEL.get_or_init(|| {
++        let mode=std::env::var("HS13_ID_ORDER").unwrap_or_default();
++        let mut parts=mode.split(',');
++        let seed=parts.next().and_then(|m|m.parse::<u32>().ok()).unwrap_or(0);
++        let pairs=parts.filter_map(|v|v.split_once(':').map(|(k,t)|(k.parse::<u32>().unwrap(),t.parse::<u32>().unwrap()))).collect::<Vec<_>>();
++        (seed,pairs)
++    });
++    if let Some((_,t))=overrides.iter().find(|p|p.0==id) {return *t;}
++    match *seed {
++        0=>id,1=>!id,
++        k=>{
++            let mut x=id.wrapping_add(0x9e3779b9u32.wrapping_mul(k));
++            x=(x^(x>>16)).wrapping_mul(0x85ebca6b);
++            x=(x^(x>>13)).wrapping_mul(0xc2b2ae35);
++            x^(x>>16)
++        }
++    }
++}
+--- a/ballance-physics/src/world/friction.rs
++++ b/ballance-physics/src/world/friction.rs
+@@ -542,6 +542,11 @@
+         state
+     }
+     pub fn spheres(a: &Body, b: &Body, time: f64) -> Self {
++        static TRACE_SPHERE:std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++        if *TRACE_SPHERE.get_or_init(||std::env::var_os("HS13_NOTE_PAIRS").is_some()) {
++            eprintln!("spheres t={:.6} pair={}:{} ord={}:{}",time,a.id,b.id,a.entity_address,b.entity_address);
++        }
++
+         // Physics_RT compares CK3dEntity addresses as unsigned values
+         // (0x100164c1–0x100164d5).
+         let (a, b) = if a.entity_address >= b.entity_address {

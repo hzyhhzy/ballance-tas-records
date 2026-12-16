@@ -1,0 +1,14 @@
+/work/
+/.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.exe
+*.dll
+*.bmodp
+*.pack
+*.nmo
+*.NMO
+*.mp4
+.DS_Store
+Thumbs.db

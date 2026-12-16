@@ -1,0 +1,316 @@
+{
+  "mode": "r3",
+  "loader": "0.3.14",
+  "player": "0.3.9",
+  "frames": 59548,
+  "nativeFrames": 59547,
+  "terminalCallbackOnly": true,
+  "inputSHA": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+  "tracerSHA": "6c5512425b28c0c8e94a1b469d7f365e53c7e3bc78080d3dce3194c63f427e00",
+  "nativeSHA": "38b6d00510f41124e7d23be9ffd9838b1586da610cecc29a99986b6d0d3d58a1",
+  "finish": 53472,
+  "score": 8608,
+  "clock": [
+    53474,
+    195829.546875,
+    0,
+    5868,
+    6
+  ],
+  "last": [
+    59546,
+    195829.546875,
+    0,
+    6108,
+    6
+  ],
+  "timer": {
+    "frames": 58633,
+    "mismatches": 0,
+    "first": null
+  },
+  "agreement": {
+    "start": 914,
+    "last_common_frame": 59546,
+    "unpaired_rows": [
+      0,
+      1
+    ],
+    "events": [
+      [
+        113,
+        "start_level"
+      ],
+      [
+        7493,
+        "pause"
+      ],
+      [
+        7643,
+        "unpause"
+      ],
+      [
+        7644,
+        "checkpoint_pre"
+      ],
+      [
+        7654,
+        "checkpoint_post"
+      ],
+      [
+        12177,
+        "pause"
+      ],
+      [
+        12333,
+        "unpause"
+      ],
+      [
+        12335,
+        "checkpoint_pre"
+      ],
+      [
+        12345,
+        "checkpoint_post"
+      ],
+      [
+        26201,
+        "pause"
+      ],
+      [
+        26457,
+        "unpause"
+      ],
+      [
+        32507,
+        "pause"
+      ],
+      [
+        32653,
+        "unpause"
+      ],
+      [
+        32889,
+        "checkpoint_pre"
+      ],
+      [
+        32899,
+        "checkpoint_post"
+      ],
+      [
+        41250,
+        "pause"
+      ],
+      [
+        41402,
+        "unpause"
+      ],
+      [
+        41433,
+        "checkpoint_pre"
+      ],
+      [
+        41441,
+        "checkpoint_post"
+      ],
+      [
+        53472,
+        "level_finish"
+      ]
+    ],
+    "rust_game_over": null,
+    "event_differences": [],
+    "scene": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "velocity": {
+      "samples": 51643,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "angular": {
+      "samples": 51643,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "energy": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "lives": {
+      "samples": 58633,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    }
+  },
+  "events": [
+    [
+      112,
+      "OnPostLoadLevel",
+      0,
+      0
+    ],
+    [
+      113,
+      "OnStartLevel",
+      0,
+      0
+    ],
+    [
+      916,
+      "OnCounterActive",
+      999,
+      3
+    ],
+    [
+      7493,
+      "OnPauseLevel",
+      1630,
+      3
+    ],
+    [
+      7643,
+      "OnUnpauseLevel",
+      2050,
+      3
+    ],
+    [
+      7644,
+      "OnPreCheckpointReached",
+      2050,
+      3
+    ],
+    [
+      7654,
+      "OnPostCheckpointReached",
+      2050,
+      3
+    ],
+    [
+      12177,
+      "OnPauseLevel",
+      2615,
+      4
+    ],
+    [
+      12333,
+      "OnUnpauseLevel",
+      3115,
+      4
+    ],
+    [
+      12335,
+      "OnPreCheckpointReached",
+      3115,
+      4
+    ],
+    [
+      12345,
+      "OnPostCheckpointReached",
+      3115,
+      4
+    ],
+    [
+      26201,
+      "OnPauseLevel",
+      3210,
+      5
+    ],
+    [
+      26457,
+      "OnUnpauseLevel",
+      3450,
+      5
+    ],
+    [
+      32507,
+      "OnPauseLevel",
+      3724,
+      5
+    ],
+    [
+      32653,
+      "OnUnpauseLevel",
+      4064,
+      5
+    ],
+    [
+      32889,
+      "OnPreCheckpointReached",
+      4063,
+      5
+    ],
+    [
+      32899,
+      "OnPostCheckpointReached",
+      4063,
+      5
+    ],
+    [
+      41250,
+      "OnPauseLevel",
+      4519,
+      6
+    ],
+    [
+      41402,
+      "OnUnpauseLevel",
+      5099,
+      6
+    ],
+    [
+      41433,
+      "OnPreCheckpointReached",
+      5099,
+      6
+    ],
+    [
+      41441,
+      "OnPostCheckpointReached",
+      5099,
+      6
+    ],
+    [
+      53472,
+      "OnLevelFinish",
+      5868,
+      6
+    ],
+    [
+      53475,
+      "OnCounterInactive",
+      5868,
+      6
+    ],
+    [
+      59547,
+      "OnPreEndLevel",
+      6108,
+      6
+    ]
+  ],
+  "nativeSettlement": [
+    "[12/16/2026 11:16:57.987] [TASSupport/INFO]: TAS score settlement complete.",
+    "[12/16/2026 11:16:57.987] [TASSupport/INFO]: TAS settled at 195829.547 ms with 6108 energy and 6 lives."
+  ],
+  "dependencies": {
+    "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+    "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+    "BuildingBlocks/physics_RT.dll": "e72e4afcfa5c33a7d3d27776137f8c997b3c52d89d8a8a4745f1ca21e45893ec",
+    "3D Entities/Level/Level_13.NMO": "f8422b4af8996ceb49fb7f8dd0c1fa3cb22139fab24291174657576b9fd46e9c",
+    "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+  }
+}

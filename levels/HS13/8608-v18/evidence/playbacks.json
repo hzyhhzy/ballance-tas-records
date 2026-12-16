@@ -1,0 +1,218 @@
+[
+  {
+    "id": "sprintRTX516R2Game",
+    "mode": "r2",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53472,
+    "last_sr_change": [
+      53474,
+      195829.546875,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": null,
+      "velocity": null,
+      "angular": null,
+      "energy": null,
+      "lives": null
+    },
+    "settled": "TAS settled at 195829.547 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516R2B",
+    "mode": "r2",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53472,
+    "last_sr_change": [
+      53474,
+      195829.546875,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": null,
+      "velocity": null,
+      "angular": null,
+      "energy": null,
+      "lives": null
+    },
+    "settled": "TAS settled at 195829.547 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516R3A",
+    "mode": "r3",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207",
+    "finish": 53472,
+    "last_sr_change": [
+      53474,
+      195829.546875,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": null,
+      "velocity": null,
+      "angular": null,
+      "energy": null,
+      "lives": null
+    },
+    "settled": "TAS settled at 195829.547 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffA",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53478,
+    "last_sr_change": [
+      53480,
+      195852.265625,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53222,
+      "angular": 53222,
+      "energy": 53577,
+      "lives": null
+    },
+    "settled": "TAS settled at 195852.266 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffB",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53474,
+    "last_sr_change": [
+      53476,
+      195837.125,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53221,
+      "angular": 53221,
+      "energy": 53581,
+      "lives": null
+    },
+    "settled": "TAS settled at 195837.125 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffC",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53474,
+    "last_sr_change": [
+      53476,
+      195837.125,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53222,
+      "angular": 53222,
+      "energy": 53583,
+      "lives": null
+    },
+    "settled": "TAS settled at 195837.125 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffD",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53473,
+    "last_sr_change": [
+      53475,
+      195833.328125,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53222,
+      "angular": 53222,
+      "energy": 53577,
+      "lives": null
+    },
+    "settled": "TAS settled at 195833.328 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffE",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53475,
+    "last_sr_change": [
+      53477,
+      195840.90625,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53222,
+      "angular": 53222,
+      "energy": 53577,
+      "lives": null
+    },
+    "settled": "TAS settled at 195840.906 ms with 6108 energy and 6 lives."
+  },
+  {
+    "id": "sprintRTX516OffF",
+    "mode": "r2off",
+    "frames": 59548,
+    "sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+    "plugin_sha256": "4ce2339a7656075881a0cccbc2634baa3b2eed79d01e32a94345ddbf1833a795",
+    "finish": 53474,
+    "last_sr_change": [
+      53476,
+      195837.125,
+      0,
+      5868,
+      6
+    ],
+    "score": 8608,
+    "first_differences": {
+      "scene": 53222,
+      "velocity": 53222,
+      "angular": 53222,
+      "energy": 53581,
+      "lives": null
+    },
+    "settled": "TAS settled at 195837.125 ms with 6108 energy and 6 lives."
+  }
+]
