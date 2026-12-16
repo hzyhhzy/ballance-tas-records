@@ -2,6 +2,10 @@
 
 这一步只用于逐帧重放和继续搜索。下载成品在游戏里播放、查看 CSV、还原候选或执行离线校验都可以跳过。
 
+## 先选对源码
+
+[修改分支](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay)和复现用的固定提交有差别。后续的 `34341cb` 已移除 `tools/search/src/bin/hs13_trace.rs` 等导出工具。本次构建依赖这些源文件，务必执行下方的 `checkout --detach`。[回放兼容说明](../docs/replay.md)列出了游戏插件和模拟器的对应关系。
+
 ## 已验证的组合
 
 - Windows x64、Git、Python 3.13.5、Rust 1.100.1，目标 `x86_64-pc-windows-msvc`，Visual Studio C++ 链接器和 Windows SDK。Python 脚本使用 3.11 及以上版本。请勿用 `python -O`，早期脚本有运行时断言。
@@ -13,7 +17,7 @@
 已有对应版本的源码和运行资源时，直接给 `--source` 指定源码根目录即可。以下命令在新的工作目录中取用锁定版本。
 
 ```powershell
-git clone --filter=blob:none --no-checkout https://github.com/hzyhhzy/ballance-tas.git work/upstream
+git clone --filter=blob:none --no-checkout --branch codex/bml-0314-replay https://github.com/hzyhhzy/ballance-tas.git work/upstream
 git -C work/upstream sparse-checkout init --cone
 git -C work/upstream sparse-checkout set assets/runtime ballance-client ballance-core ballance-physics ballance-player ballance-runtime ballance-tas tools virtools-runtime
 git -C work/upstream checkout --detach b469c6027830f387ccf6b3ba42b010d4fba1c4c2

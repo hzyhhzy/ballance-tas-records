@@ -2,6 +2,8 @@
 
 [回到成品](../8608-v18/README.md) · [半程 TAS](partials/README.md) · [接续入口](handoff/README.md)
 
+[路线优化方法](../../../docs/method.md) · [帧率与兼容问题](../../../docs/replay.md) · [输入对照实验](input-checks.md)
+
 ## 先选一条前缀
 
 | 方向 | 保存位置 | 目前结果 | 建议下一步 |

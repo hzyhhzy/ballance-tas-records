@@ -1,0 +1,489 @@
+{
+  "reference_sha256": "5f2b16bb828cca063ce480af2b5c98dfa8f46efbe1c91acf6a1461d5adb4680a",
+  "version": "0.3.14",
+  "240": {
+    "begin": 843,
+    "esc_duration": 0,
+    "first_test": 843,
+    "count": 100,
+    "even": 25,
+    "odd": 30,
+    "inactive_ball": 0,
+    "first_40_offsets": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      31,
+      33,
+      35,
+      37,
+      39
+    ]
+  },
+  "264": [
+    {
+      "begin": 916,
+      "esc_duration": 0,
+      "first_test": 916,
+      "count": 1024,
+      "even": 512,
+      "odd": 0,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 2670,
+      "esc_duration": 0,
+      "first_test": 2670,
+      "count": 128,
+      "even": 64,
+      "odd": 0,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 4,
+      "first_test": 1152,
+      "count": 64,
+      "even": 32,
+      "odd": 0,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 5,
+      "first_test": 1153,
+      "count": 64,
+      "even": 0,
+      "odd": 32,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 10,
+      "first_test": 1158,
+      "count": 64,
+      "even": 32,
+      "odd": 0,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 11,
+      "first_test": 1159,
+      "count": 64,
+      "even": 0,
+      "odd": 32,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 30,
+      "first_test": 1178,
+      "count": 64,
+      "even": 32,
+      "odd": 0,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    },
+    {
+      "begin": 1140,
+      "esc_duration": 31,
+      "first_test": 1179,
+      "count": 64,
+      "even": 0,
+      "odd": 32,
+      "inactive_ball": 0,
+      "first_40_offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ]
+    }
+  ],
+  "paired_taps": {
+    "begin": 1140,
+    "end_exclusive": 1160,
+    "left_right": {
+      "position": 0.0009471594,
+      "velocity": 0.000224197,
+      "angular_velocity": 0.0001515551
+    },
+    "right_left": {
+      "position": 0.0009988463,
+      "velocity": 0.0002233635,
+      "angular_velocity": 0.0001391297
+    }
+  },
+  "original": {
+    "rows": 59548,
+    "differing_rows": 0,
+    "first_difference": null,
+    "last_difference": null,
+    "field_counts": {},
+    "max_absolute": {},
+    "finish": 53472,
+    "last": {
+      "events": "OnPreEndLevel",
+      "energy": "6108",
+      "lives": "6",
+      "sr_api_ms": "195829.55"
+    }
+  },
+  "odd_directions": {
+    "rows": 59548,
+    "differing_rows": 0,
+    "first_difference": null,
+    "last_difference": null,
+    "field_counts": {},
+    "max_absolute": {},
+    "finish": 53472,
+    "last": {
+      "events": "OnPreEndLevel",
+      "energy": "6108",
+      "lives": "6",
+      "sr_api_ms": "195829.55"
+    },
+    "changed": 25848
+  },
+  "even_tap": {
+    "rows": 1160,
+    "differing_rows": 20,
+    "first_difference": {
+      "frame": 1140,
+      "reference_vs_test": {
+        "scene_y": [
+          "16.781597",
+          "16.78156"
+        ],
+        "scene_z": [
+          "947.36273",
+          "947.3625"
+        ],
+        "vel_x": [
+          "4.0835843",
+          "4.085362"
+        ],
+        "vel_y": [
+          "1.3125099",
+          "1.3028853"
+        ],
+        "vel_z": [
+          "3.5409849",
+          "3.4767625"
+        ],
+        "core_y": [
+          "16.781597",
+          "16.78156"
+        ],
+        "core_z": [
+          "947.36273",
+          "947.3625"
+        ],
+        "ang_vel_x": [
+          "-1.6340239",
+          "-1.6402766"
+        ],
+        "ang_vel_y": [
+          "0.31427273",
+          "0.3005404"
+        ],
+        "ang_vel_z": [
+          "2.2283275",
+          "2.1995628"
+        ]
+      }
+    },
+    "last_difference": 1159,
+    "field_counts": {
+      "scene_y": 20,
+      "scene_z": 20,
+      "vel_x": 20,
+      "vel_y": 20,
+      "vel_z": 20,
+      "core_y": 20,
+      "core_z": 20,
+      "ang_vel_x": 20,
+      "ang_vel_y": 20,
+      "ang_vel_z": 20,
+      "scene_x": 18,
+      "core_x": 18
+    },
+    "max_absolute": {
+      "scene_y": 0.002001,
+      "scene_z": 0.0092,
+      "vel_x": 0.003453,
+      "vel_y": 0.0141925,
+      "vel_z": 0.0642224,
+      "core_y": 0.002001,
+      "core_z": 0.0092,
+      "ang_vel_x": 0.0069995,
+      "ang_vel_y": 0.0138298,
+      "ang_vel_z": 0.029026,
+      "scene_x": 0.0004,
+      "core_x": 0.0004
+    },
+    "finish": null,
+    "last": {
+      "events": "",
+      "energy": "998",
+      "lives": "3",
+      "sr_api_ms": "924.24243"
+    }
+  },
+  "turn_default": {
+    "rows": 6800,
+    "differing_rows": 232,
+    "first_difference": {
+      "frame": 6568,
+      "reference_vs_test": {
+        "scene_z": [
+          "933.965",
+          "933.96625"
+        ],
+        "vel_x": [
+          "3.202614",
+          "3.2026136"
+        ],
+        "vel_z": [
+          "1.1301472",
+          "1.4551473"
+        ],
+        "core_z": [
+          "933.965",
+          "933.96625"
+        ]
+      }
+    },
+    "last_difference": 6799,
+    "field_counts": {
+      "scene_z": 232,
+      "vel_x": 46,
+      "vel_z": 232,
+      "core_z": 232
+    },
+    "max_absolute": {
+      "scene_z": 0.2015,
+      "vel_x": 7e-07,
+      "vel_z": 0.325,
+      "core_z": 0.2015
+    },
+    "finish": null,
+    "last": {
+      "events": "",
+      "energy": "1635",
+      "lives": "3",
+      "sr_api_ms": "22287.879"
+    }
+  },
+  "turn_lossless": {
+    "rows": 59548,
+    "differing_rows": 45,
+    "first_difference": {
+      "frame": 42702,
+      "reference_vs_test": {
+        "vel_z": [
+          "-6.384968e-8",
+          "-6.3849676e-8"
+        ]
+      }
+    },
+    "last_difference": 42865,
+    "field_counts": {
+      "vel_z": 45
+    },
+    "max_absolute": {
+      "vel_z": 4e-13
+    },
+    "finish": 53472,
+    "last": {
+      "events": "OnPreEndLevel",
+      "energy": "6108",
+      "lives": "6",
+      "sr_api_ms": "195829.55"
+    }
+  }
+}

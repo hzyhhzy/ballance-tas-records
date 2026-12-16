@@ -6,6 +6,12 @@
 | --- | ---: | ---: | ---: | --- | --- |
 | [HS13](levels/HS13/README.md) | [8608](levels/HS13/8608-v18/README.md) | 03:15.830 | 264 Hz | Player 0.3.9、BML+ 0.3.14、TASSupport R3 | [v18 固定视角](levels/HS13/8608-v18/HS13-8608-264Hz-v18.tas) |
 
+## 工具和经验
+
+- [修改版 TASSupport](https://github.com/hzyhhzy/BallanceMods/tree/codex/tas-stable-playback/TASSupport) · [修改版 Rust 模拟器](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay) · [bzy 原仓库](https://github.com/bzy-nya/ballance-tas)。复现搜索时请按[构建说明](engine/README.md)使用固定提交 `b469c60`。
+- [回放常见问题](docs/replay.md) 讲 264 与 240 Hz 的采样规律、ESC、换视角、版本选择和分叉排查。
+- [路线优化方法](docs/method.md) 讲怎样选对照点、设计局部目标、调输入、接前缀和验收成绩。[HS13 输入实验](levels/HS13/research/input-checks.md) 可直接复测。
+
 ## 从哪里开始
 
 - [在游戏中看 8608](levels/HS13/README.md) 可查配置、计分和兼容性。标准环境已经实机结算。v18 不能直接在 0.3.4 通关。
