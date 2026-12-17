@@ -15,6 +15,7 @@ from tas import decode
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / 'work' / 'engine'
+PSI_DEFAULT = ROOT / 'work' / 'psi'
 
 
 def env(version='0.3.14'):
@@ -42,6 +43,21 @@ def check_assets(engine):
         path = engine / key
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise SystemExit(f'Wrong or missing runtime pack {path}')
+
+
+def profile(record):
+    name = record.get('clock_profile', 'legacy')
+    if name not in ('legacy', 'psi-1217'):
+        raise ValueError('Unknown clock profile: ' + str(name))
+    return name
+
+
+def check_psi(engine):
+    info = json.loads((ROOT / 'engine/psi-1217.json').read_text(encoding='utf8'))
+    sha = hashlib.sha256(binary(engine, 'hs13_clock').read_bytes()).hexdigest()
+    if sha not in (info['binary_sha256']['hs13_clock'], info['public_replay']['hs13_clock']):
+        print('Note: different hs13_clock build from psi-1217. Compare the actual output '
+              'with the archived clock before relying on it.', file=sys.stderr)
 
 
 def simulate(engine, movie, dest, count=None, level=13, version='0.3.14'):
@@ -78,7 +94,7 @@ def compare(got, expected, ignore_sr=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('movie', type=Path, help='An input .tas, or a record directory containing record.json')
-    p.add_argument('--engine', type=Path, default=DEFAULT)
+    p.add_argument('--engine', type=Path, help='Directory with bin/ and assets/. Defaults to work/psi for JWH, work/engine otherwise.')
     p.add_argument('--through', type=int, help='Last included frame, zero-based')
     p.add_argument('--output', type=Path, help='New CSV, defaults to a temporary file')
     p.add_argument('--level', type=int)
@@ -89,17 +105,23 @@ def main():
     ref = args.against
     movie = args.movie
     level = args.level
+    count = None if args.through is None else args.through + 1
     if movie.is_dir():
         m = json.loads((movie / 'record.json').read_text(encoding='utf8'))
+        if profile(m) == 'psi-1217':
+            args.engine = args.engine or PSI_DEFAULT
+            check_psi(args.engine)
         if not ref and args.through is None and args.version == '0.3.14':
             ref = movie / 'evidence' / 'clock.csv.gz'
+        if count is None:
+            count = m.get('trace_frames', m['frames'])
         movie = movie / m['tas']
         level = level or m['level']
+    args.engine = args.engine or DEFAULT
     check_assets(args.engine)
     with TemporaryDirectory() as d:
         out = args.output or Path(d) / 'trace.csv'
-        n = simulate(args.engine, movie, out, None if args.through is None else args.through + 1,
-                     level or 13, args.version)
+        n = simulate(args.engine, movie, out, count, level or 13, args.version)
         if ref:
             print('Matched', compare(out, ref, args.ignore_sr), 'rows')
         with out.open(encoding='utf8', newline='') as f:

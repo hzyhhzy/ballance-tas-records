@@ -12,10 +12,11 @@
 
 ## 数据的意义
 
-- `record.json` 是成绩元数据，`frames` 是 `tas` 指定的分析版输入总数。若附有带空帧缓冲的回放版，另列 `playback_tas`、`playback_frames`、`playback_sha256`。`tools/replay.py` 接收成绩目录时读取分析版。帧号从 0 开始。`finish` 是触发终点的帧，`sr_ms` 是最终 SR 毫秒数，`settlement_frame` 是实际结算。总输入还包含开场、暂停和结算过程。
+- `clock_profile` 标识用于生成 `evidence/clock.csv.gz` 的物理构建。省略时按旧基线 `legacy` 处理。更换构建后，从开局重新生成轨迹与存档，分开记录模拟器的计算结果和实机回放结果。[版本和核验命令](../engine/README.md) 明确了各组可复现的范围。
+- `record.json` 是成绩元数据，`frames` 是 `tas` 指定的完整输入数。JWH 的单个 TAS 含 `trailing_neutral_frames` 帧结算后空输入。`tools/replay.py` 接收成绩目录时默认只重放 `trace_frames` 帧，包含结算帧。旧记录未设置该值时按 `frames` 处理。Mpair 单独提供了回放版，另列 `playback_tas`、`playback_frames` 和 `playback_sha256`。帧号从 0 开始。`finish` 是触发终点的帧，`sr_ms` 是最终 SR 毫秒数，`settlement_frame` 是实际结算。总输入还包含开场、暂停和结算过程。
 - `esc_pairs` 记录每组按下 ESC 的两个起点。有效帧号等于原始帧号减去此前所有暂停区间的长度，区间含起点、不含终点。有效帧号用于路线比较。游戏自身的计时和结算以实机记录为准。
 - `input-runs.csv` 的每段含 `begin`、不含 `end_exclusive`。本批旧格式文件先存四字节小端解压长度，再存 zlib 数据。每帧为一个 float32 毫秒数和一个 uint32 按键掩码。上、下、左、右、Shift、空格、Q、Esc、回车对应 1、2、4、8、16、32、64、128、256。多个按键按位或合并。
-- `waypoints.csv` 给出已运行的球在标记帧上的读数。`next_input` 是这一帧之后的第一个输入下标。`x,y,z` 是位置，`vx,vy,vz` 是速度，`wx,wy,wz` 是物理核心局部角速度，`m00…m22` 是姿态矩阵。无读数时留空。还原物理需要同一环境从第 0 帧运行前缀，场景还有机关、碰撞顺序和计时状态。
+- `waypoints.csv` 给出已运行的球在标记帧上的读数。`next_input` 是这一帧之后的第一个输入下标。`x,y,z` 是位置，`vx,vy,vz` 是速度，`wx,wy,wz` 来自实机的角速度列，具体坐标约定见[纸球接触预测](../levels/HS13/research/paper.md)，`m00…m22` 是姿态矩阵。无读数时留空。还原物理需要同一环境从第 0 帧运行前缀，场景还有机关、碰撞顺序和计时状态。
 - `evidence/clock.csv.gz` 是模拟器按帧导出的 CSV，按 LF 计算摘要。`scene_*` 为场景位置，`core_*` 为物理核心位置。比较轨迹时沿用同一组坐标。`NaN` 可能出现在没有活动球的帧。实机对照保留独立的版本、文件哈希和差异摘要。
 
 ## 常用命令

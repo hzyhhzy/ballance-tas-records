@@ -11,6 +11,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 LOCK = json.loads((HERE / 'lock.json').read_text(encoding='utf8'))
 DEFAULT = HERE.parent / 'work' / 'engine'
+PSI_OUT = HERE.parent / 'work' / 'psi'
+HULL = 'ballance-physics/src/world/proximity.rs'
+HULL_SHA = '1e37709b3b84f2a3346fe7de41399a6874dcef3e033c7cc2a589483af004ced0'
 
 
 def sha(data):
@@ -27,6 +30,24 @@ def get_file(root, key, expected, binary=False):
     if sha(data) != expected:
         raise SystemExit(f'Unexpected SHA-256 for {f}. Use revision {LOCK["commit"]}.')
     return data
+
+
+def hull_psi(data):
+    """In the pinned source only, use the actual PSI phase for this refresh."""
+    if sha(data) != LOCK['sources'][HULL]:
+        raise ValueError('Unexpected proximity source')
+    lines = data.splitlines(keepends=True)
+    hits = [i for i in range(6, len(lines))
+            if lines[i-6].strip() == b'queries.convex_lifecycle.update_terminal_for_pair('
+            and lines[i-1].strip() == b'mesh,' and lines[i].strip() == b'true,']
+    if len(hits) != 1:
+        raise ValueError('Expected one convex lifecycle flag')
+    i = hits[0]
+    lines[i] = lines[i].replace(b'true,', b'bulk_psi,')
+    result = b''.join(lines)
+    if sha(result) != HULL_SHA:
+        raise ValueError('Unexpected hull-psi source hash')
+    return result
 
 
 def put_once(path, data):
@@ -59,13 +80,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True, help='Checked out ballance-tas sources')
     parser.add_argument('--assets', type=Path, help='Alternate assets directory containing runtime/')
-    parser.add_argument('--out', type=Path, default=DEFAULT)
+    parser.add_argument('--out', type=Path, help='Default: work/engine, or work/psi with --hull-psi')
+    parser.add_argument('--hull-psi', action='store_true', help='Use the one-line JWH replay correction')
     parser.add_argument('--jobs', type=int, default=2, choices=range(1, 25))
     parser.add_argument('--offline', action='store_true', help='Cargo must use its local cache')
     parser.add_argument('--order', action='store_true', help='Also build the optional contact-order stress worker')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
-    source, root = args.source.resolve(), args.out.resolve()
+    source = args.source.resolve()
+    root = (args.out or (PSI_OUT if args.hull_psi else DEFAULT)).resolve()
+    if root == (DEFAULT if args.hull_psi else PSI_OUT).resolve():
+        parser.error('Use a separate output directory for each physics version.')
+    marker = root / 'src-route/.prepared'
+    if marker.exists():
+        expected_hash = HULL_SHA if args.hull_psi else LOCK['sources'][HULL]
+        if sha((root / 'src-route' / HULL).read_bytes().replace(b'\r\n', b'\n')) != expected_hash:
+            parser.error('Different physics in --out. Choose a fresh directory.')
     for name, digest in LOCK['assets'].items():
         base = args.assets.resolve() if args.assets else source / 'assets'
         put_once(root / name, get_file(base, name.removeprefix('assets/'), digest, True))
@@ -73,12 +103,15 @@ def main():
         tree = root / ('src-' + flavour)
         marker = tree / '.prepared'
         expected = dict(LOCK['sources'])
+        if args.hull_psi:
+            expected[HULL] = HULL_SHA
         for change in ['route'] + (['order'] if flavour == 'order' else []):
             for item in LOCK['overlays'][change]:
                 expected[item['file']] = item['sha256']
         if not marker.exists():
             for key, digest in LOCK['sources'].items():
-                put_once(tree / key, get_file(source, key, digest))
+                data = get_file(source, key, digest)
+                put_once(tree / key, hull_psi(data) if args.hull_psi and key == HULL else data)
             overlay(tree, 'route')
             if flavour == 'order':
                 overlay(tree, 'order')

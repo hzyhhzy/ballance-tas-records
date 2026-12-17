@@ -1,0 +1,31 @@
+{
+  "name": "psi-1217",
+  "base_commit": "b469c6027830f387ccf6b3ba42b010d4fba1c4c2",
+  "profile": "perf",
+  "features": [
+    "x87-native",
+    "physics-trace"
+  ],
+  "patch_sha256": {
+    "clock-restore-b469c60.patch": "262305386491f1f999e791b75e86128fa2b77209ec8f596ba279f1565fe6625e",
+    "impact-b469c60.patch": "d5038f84d01fbdae2fa7ab820d6d594e7cf5720b43dce40510a8533f833ce02b",
+    "hull-psi.patch": "8a8001173a7b436cd4b2acddf8655ab0d220f1352571573c0e72cd62e1931228"
+  },
+  "binary_sha256": {
+    "hs13_clock": "cc404bb97949e40fbdf269fb1f4c9aeb6c8e5392deedfe4137f43250438c908d",
+    "paper_beam": "ec00943e60012cfb82e355d043100f5386c3904122d3d0601c723d335ba1f33c"
+  },
+  "note": "The research patches and binaries are identified by hashes only. engine/build.py --hull-psi implements the single change needed to replay JWH.",
+  "public_replay": {
+    "flag": "--hull-psi",
+    "source": "ballance-physics/src/world/proximity.rs",
+    "source_lf_sha256": "1e37709b3b84f2a3346fe7de41399a6874dcef3e033c7cc2a589483af004ced0",
+    "hs13_clock": "84739bec0311d423af1b6b6b3efdc552c5848ee3993f7599a71fd56732c98920",
+    "record": "HS13-8619-JWH-264Hz",
+    "rows": 58121,
+    "compared": {
+      "0.3.14": "full clock_0314 SHA-256",
+      "0.3.4": "full clock_034 SHA-256"
+    }
+  }
+}

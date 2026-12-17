@@ -1,42 +1,41 @@
 # Ballance TAS Records
 
-Ballance 的 TAS 输入、实机成绩和路线优化笔记。每条完整成绩都有独立的输入、分段、按键表、路径点和逐帧轨迹。开发中的路线单列，只有实机结算后的结果才进[成绩索引](index.json)。
+Ballance 的 TAS 输入、实机成绩和路线研究。每条正式成绩附按键、路径点、分段和逐帧轨迹。[历史索引](index.json) 保留同关的旧记录及其复查材料。
 
-| 关卡 | 本次收录 | SR 停表 | 帧率 | 回放 |
+| 关卡 | 收录成绩 | SR 停表 | 帧率 | 回放 |
 | --- | ---: | ---: | ---: | --- |
-| [HS13](levels/HS13/README.md) | [8616 · Mpair](levels/HS13/8616-Mpair/README.md) | 03:12.019 | 264 Hz | [固定视角 TAS](levels/HS13/8616-Mpair/HS13-8616-Mpair-264Hz-plus48.tas) · [安装和配置](levels/HS13/README.md) |
+| [HS13](levels/HS13/README.md) | [8619 · JWH](levels/HS13/8619-JWH/README.md) | 03:10.530 | 264 Hz | [下载固定视角 TAS](levels/HS13/8619-JWH/HS13-8619-JWH-264Hz-plus48.tas) · [安装与配置](levels/HS13/README.md) |
 
-**HS13 相对 [8608 v18](levels/HS13/8608-v18/README.md) 快了 1006 个有效帧，约 3.81 秒。** 其中第三节贡献 568 帧，第四节贡献 289 帧。实机回放用了 Player 0.3.9、官方 BML+ 0.3.14 和 TASSupport R3。不同配置下的七次实测都得到 8616，末段的球轨迹有差别。
+**HS13 收齐 25 颗分数球和 3 颗命球，结算 6119 能量、6 命。** 相对 [8616 Mpair](levels/HS13/8616-Mpair/README.md) 节省 393 个有效帧，约 1.49 秒。相对 [8608 v18](levels/HS13/8608-v18/README.md) 节省 1399 帧，约 5.30 秒。Player 0.3.9 下，官方 BML+ 0.3.14 配 TASSupport R3、VirtualCK PR 测试组合及 0.3.4 配 CK 排序均在第 52045 帧触发终点。关闭稳定措施的详情见[实机对照](levels/HS13/README.md)。
 
 ## 学习路线优化
 
-1. [从输入到成品](docs/method.md) 给出窗口搜索的伪代码，讲怎样保留不同纸球姿态、用短按控制接触点、比较局部得失。
-2. [纸球算法实验](levels/HS13/research/paper.md) 从一个反例讲起。直接加入四元数提升很小，预测下一次碰撞有用得多。附分组测试与八个种子的实测结果。
-3. [HS13 五节复盘](levels/HS13/research/README.md) 把关键走法和实际帧数对应起来。另存的 [TW3 前缀](levels/HS13/research/TW3/README.md) 到第五节变木球时比 8616 早 187 个有效帧，未包含螺旋和结算。
-4. [回放和输入规律](docs/replay.md) 解释 264 与 240 Hz、ESC、换向、BML+ 版本和随机分叉。[控制实验](levels/HS13/research/input-checks.md) 保留了复测方法。
+- [HS13 五节复盘](levels/HS13/research/README.md) 从过盘点看各节净收益，再把每节拆到关键碰撞和拾取。
+- [两岸波浪板、木球螺旋和吊桥](levels/HS13/research/sections/README.md) 用短样例演示怎样比较走法不同的路线。两条线到同一圈几乎同时，为什么终点差了 9 帧？
+- [纸球的接触预测](levels/HS13/research/paper.md) 比较原始姿态、支点和下一次碰撞特征。含真实测试数据和八组成对随机种子。
+- [从输入到成品](docs/method.md) 给出窗口搜索伪代码、细小按键扰动、保留多个父代和识别局部损失的方法。
+- [回放原理](docs/replay.md) 解释 264 Hz、施力帧、ESC、换向、BML+ 差异和随机分叉。附[控制实验](levels/HS13/research/input-checks.md)。
 
-## 先在本地看看哪里还会亏帧
+## 本地复算
 
-在仓库根目录用 Python 3.11 或更高版本执行。下面两步只用标准库和随仓库保存的轨迹。
+在仓库根目录执行。以下命令只用 Python 3.11 或更高版本的标准库。
 
 ```powershell
 python tools/verify.py --package
-python tools/gaps.py levels/HS13/8608-v18 levels/HS13/8616-Mpair
+python levels/HS13/research/sections/sections.py
+python levels/HS13/research/sections/sections.py --jwh
+python tools/gaps.py levels/HS13/8616-Mpair levels/HS13/8619-JWH
 ```
 
-第二条命令会列出新版虽然总体领先、局部却多用时间的区间。例如新版从约 6395 到 7907 帧，比旧线的对应区间多用约 23 帧。先检查两端速度、收集和后续落点，再决定是否重做。
+第一条校验文件、输入、过面和实机摘要。中间两条分别比较换岸走法和最后一段的接续。最后一条列出整体更快、局部却比旧线多用时间的候选区间。只看一处过面时间，容易错过出速差异。
 
-如需复播物理，按[构建说明](engine/README.md)准备固定提交 `b469c60` 的 [Rust 模拟器修改版](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay)。[bzy 原仓库](https://github.com/bzy-nya/ballance-tas) 和[修改版 TAS 插件](https://github.com/hzyhhzy/BallanceMods/tree/codex/tas-stable-playback/TASSupport) 分别提供上游实现和游戏端回放代码。
-
-```powershell
-python tools/replay.py levels/HS13/8616-Mpair
-```
+要从开局重新模拟物理，请看[构建说明](engine/README.md)。HS13 8619 的轨迹用独立的 `--hull-psi` 选项复查。旧记录及历史搜索练习继续用原构建。[模拟器上游](https://github.com/bzy-nya/ballance-tas)、[调整后的模拟器](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay)和[游戏端 TAS 插件](https://github.com/hzyhhzy/BallanceMods/tree/codex/tas-stable-playback/TASSupport)分别维护。
 
 ## 存档和复用
 
-- [新增关卡与文件格式](docs/layout.md) 说明如何沿用通用工具、选择比较截面和保存证据。
-- [v18 交接练习](levels/HS13/research/handoff/README.md) 可重做当时的搜索窗口，含父代、种子和参数。[历史半程输入](levels/HS13/research/partials/README.md) 仍可下载。
-- 此次整理保留新版成绩、前缀、诊断代码和实验数据。没有打包训练缓存、整套实验搜索环境、游戏资源、视频或预编译程序。
+- [新增关卡与文件格式](docs/layout.md) 说明怎样选择截面和保存证据。
+- [v18 交接练习](levels/HS13/research/handoff/README.md) 包含父代、种子和参数，可重做历史窗口。另有[旧半程输入](levels/HS13/research/partials/README.md)和 [TW3 变木球前缀](levels/HS13/research/TW3/README.md)。
+- 本仓库没有打包训练缓存、整套实验搜索环境、游戏资源、视频或预编译程序。
 
 ## 许可证
 

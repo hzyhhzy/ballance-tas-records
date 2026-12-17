@@ -7,9 +7,9 @@
 | 工具 | 项目与分支 | 本次复现用的版本 |
 | --- | --- | --- |
 | 游戏里的 TAS 插件 | [hzyhhzy/BallanceMods · codex/tas-stable-playback](https://github.com/hzyhhzy/BallanceMods/tree/codex/tas-stable-playback/TASSupport) · [设置和编译说明](https://github.com/hzyhhzy/BallanceMods/blob/codex/tas-stable-playback/TASSupport/README.md) | [0758469 的 TASSupport](https://github.com/hzyhhzy/BallanceMods/tree/0758469194e1d7322c705967aa6188b7c84b4869/TASSupport)，对应 R3 |
-| Rust 模拟器 | [bzy-nya 原仓库](https://github.com/bzy-nya/ballance-tas) · [hzyhhzy 修改分支 codex/bml-0314-replay](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay) | [b469c60](https://github.com/hzyhhzy/ballance-tas/tree/b469c6027830f387ccf6b3ba42b010d4fba1c4c2)，再由本仓库的 [build.py](../engine/build.py) 组装搜索与导出程序 |
+| Rust 模拟器 | [bzy-nya 原仓库](https://github.com/bzy-nya/ballance-tas) · [hzyhhzy 修改分支 codex/bml-0314-replay](https://github.com/hzyhhzy/ballance-tas/tree/codex/bml-0314-replay) | [b469c60](https://github.com/hzyhhzy/ballance-tas/tree/b469c6027830f387ccf6b3ba42b010d4fba1c4c2)，按[构建说明](../engine/README.md)区分旧版复播工具与加了三项物理修正的 `psi-1217` |
 
-两个链接都指向具体修改分支。只下载默认分支可能拿不到相应改动。复现本文结果时请用右栏固定提交。模拟器随后在 [34341cb](https://github.com/hzyhhzy/ballance-tas/commit/34341cb323997633fa361b76f24aa60317be88c9) 移除了若干独立诊断工具，包括 [hs13_trace.rs](https://github.com/hzyhhzy/ballance-tas/blob/b469c6027830f387ccf6b3ba42b010d4fba1c4c2/tools/search/src/bin/hs13_trace.rs)。交接包用它生成 `hs13_clock`。遇到缺文件或源码摘要不符，先检查 `git rev-parse HEAD`，不要跳过版本校验。
+两个链接都指向具体修改分支。只下载默认分支可能拿不到相应改动。固定提交用于构建 8608、8616 和旧交接所需的工具。JWH 的轨迹由 `psi-1217` 生成，已验证在固定提交上用 `--hull-psi` 单项修正即可重放这份输入。计算归档轨迹的分段和过面时间可直接离线进行。模拟器随后在 [34341cb](https://github.com/hzyhhzy/ballance-tas/commit/34341cb323997633fa361b76f24aa60317be88c9) 移除了若干独立诊断工具，包括 [hs13_trace.rs](https://github.com/hzyhhzy/ballance-tas/blob/b469c6027830f387ccf6b3ba42b010d4fba1c4c2/tools/search/src/bin/hs13_trace.rs)。交接包用它生成 `hs13_clock`。遇到缺文件或源码摘要不符，先检查 `git rev-parse HEAD`，不要跳过版本校验。
 
 **游戏端**使用 32 位 Player 0.3.9、官方 BML+ 0.3.14 和一个 TASSupport。R3 是这里对这次插件构建的称呼。源码仓库提供构建说明，成绩仓库不分发游戏和插件二进制。放置路径、已验二进制哈希和日志示例见 [HS13 回放说明](../levels/HS13/README.md)。
 
@@ -39,7 +39,7 @@
 
 ESC 由游戏逻辑读入，按一帧也可以触发。若暂停区间长度为奇数，恢复后原始帧的施力奇偶性会对调。HS13 实测暂停 4、10、30 帧后仍是偶数帧有力，5、11、31 帧后变成奇数帧。两次奇数长度的暂停合起来又会翻回去。**看两次按下的间距，不能只看开始那帧的奇偶性。**
 
-[Mpair 8616](../levels/HS13/8616-Mpair/README.md) 使用七对单帧 ESC，共暂停 850 帧，包括两次 8 帧的短暂停。v18 用五对单帧 ESC，间距全部为偶数。最后一对 `41249 → 41401` 两端都在奇数帧，间距 152。正常移动区间以文件的偶数帧为方向样本。遇到旧录像有奇数长度的暂停，先按累计暂停重算相位，或分开窗口实测。现有成对搜索脚本默认原始偶数帧有力，不能直接跨一个 ESC 操作区间优化。
+[JWH 8619](../levels/HS13/8619-JWH/README.md) 使用五对单帧 ESC，共暂停 832 帧，各次间隔都是偶数。[Mpair 8616](../levels/HS13/8616-Mpair/README.md) 使用七对单帧 ESC，共暂停 850 帧，包括两次 8 帧的短暂停。v18 用五对单帧 ESC，间距全部为偶数。最后一对 `41249 → 41401` 两端都在奇数帧，间距 152。正常移动区间以文件的偶数帧为方向样本。遇到旧录像有奇数长度的暂停，先按累计暂停重算相位，或分开窗口实测。现有成对搜索脚本默认原始偶数帧有力，不能直接跨一个 ESC 操作区间优化。
 
 - 盘点前要给追踪粒子足够时间补分。先固定上下游输入，试不同暂停位置和偶数长度，再检查盘点能量、命数和下一段轨迹。最短可用长度与当时粒子位置有关。
 - 暂停会影响部分机关的后续运动。沙袋附近要比较恢复后的摆动、首次接触及出口状态。不能只凭 SR 时间没走就认定暂停对世界没有影响，也不要假定每次都把沙袋速度清零。
@@ -54,7 +54,7 @@ ESC 由游戏逻辑读入，按一帧也可以触发。若暂停区间长度为�
 2. 维持动画期间原有的操作。从 `s+66` 起按新朝向重映射。左转时原来的上、左、下、右依次改为左、下、右、上。右转用逆映射。斜向键分别换算，保留其他按键位。
 3. 与固定朝向原件比对世界坐标、线速度、角速度、得分、命数和事件。镜头矩阵本来就会不同。碰到重生、镜头重置或重叠转向时重新定标。
 
-本仓库的 `tools/replay.py` 和常规搜索入口会显式把无损转向设为 0。只改父进程环境变量不会改变这些脚本的结果。要验证转向，可按[控制实验代码](../levels/HS13/research/input_checks.py)直接启动 `hs13_clock` 并在子进程环境中设置开关。Mpair 和 v18 成品均保持固定朝向。v18 的一次换向对照通过了动画交接帧，但第五节变球后出现微小速度差。详见[逐列检查结果](../levels/HS13/research/input-checks.md)。
+本仓库的 `tools/replay.py` 和常规搜索入口会显式把无损转向设为 0。只改父进程环境变量不会改变这些脚本的结果。要验证转向，可按[控制实验代码](../levels/HS13/research/input_checks.py)直接启动 `hs13_clock` 并在子进程环境中设置开关。JWH、Mpair 和 v18 成品均保持固定朝向。v18 的一次换向对照通过了动画交接帧，但第五节变球后出现微小速度差。详见[逐列检查结果](../levels/HS13/research/input-checks.md)。
 
 ## 版本差异怎么判
 
@@ -72,4 +72,4 @@ ESC 由游戏逻辑读入，按一帧也可以触发。若暂停区间长度为�
 
 模拟器的版本变量是 `BALLANCE_BML_VERSION`。本仓库 0.3.14 配 `BALLANCE_RELEASE_HELD_FORCES=1`，0.3.4 对照配 0。这个力清理开关只对应游戏的 `ResetPlayerForces`。关掉它无法模拟所有无排序的实机随机分支。`x87-native` 是构建选项，也不等同于在游戏中打开 `GuardPrecision`。
 
-对 HS13，主验收是官方 0.3.14 加 R3。另两组分别看 0.3.4 的物理兼容性和 0.3.14 关闭稳定措施后的重复性。Mpair 另测了 0.3.4 无 CK 排序和 0.3.14 的 VirtualCK PR 构建。各组都保留独立证据。[实测范围](../levels/HS13/README.md)和[逐帧比较命令](layout.md)可直接复用。
+对 HS13，主验收是官方 0.3.14 加 R3。另两组分别看 0.3.4 的物理兼容性和 0.3.14 关闭稳定措施后的重复性。JWH 和 Mpair 另测了 0.3.4 无 CK 排序及 0.3.14 的 VirtualCK PR 构建。各组都保留独立证据。[实测范围](../levels/HS13/README.md)和[逐帧比较命令](layout.md)可直接复用。

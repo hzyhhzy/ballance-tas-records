@@ -49,6 +49,10 @@ def record(entry, engine):
         require(entry[key] == m[key], 'Index mismatch at ' + key)
     movie = folder / m['tas']
     _, seq, spans = movie_data(movie, m, m['fps'])
+    trace_frames = m.get('trace_frames', len(seq))
+    padding = m.get('trailing_neutral_frames', 0)
+    require(0 < trace_frames <= len(seq) and trace_frames + padding == len(seq)
+            and not any(seq[trace_frames:]), 'Unexpected inputs following settlement')
     require(active(m['finish'], spans) == m['active_finish'], 'Incorrect active finish')
     require(sum(b - a for a, b in spans) == m['excluded_frames'], 'Incorrect pause length')
     require(m['energy'] + 200 * m['lives'] + m['level_bonus'] == m['score'], 'Score mismatch')
@@ -77,16 +81,16 @@ def record(entry, engine):
             require(i == int(row['frame']), 'Clock row out of sequence')
             if i in expected:
                 require(expected[i] in row['events'].split('|'), f'Event missing at {i}')
-        require(i == m['settlement_frame'] == len(seq) - 1, 'Missing settlement')
+        require(i == m['settlement_frame'] == trace_frames - 1, 'Missing settlement')
         require(int(row['energy']) == m['energy'] and int(row['lives']) == m['lives'] and
                 struct.pack('<f', float(row['sr_api_ms'])) == struct.pack('<f', m['sr_ms']),
                 'Final clock values')
     if engine:
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / 'trace.csv'
-            replay.simulate(engine, movie, out, level=m['level'])
-            require(replay.compare(out, clock) == len(seq), 'Replay ended early')
-    print('OK', m['id'], len(seq), 'frames,', len(points), 'waypoints',
+            replay.simulate(engine, movie, out, count=trace_frames, level=m['level'])
+            require(replay.compare(out, clock) == trace_frames, 'Replay ended early')
+    print('OK', m['id'], len(seq), 'inputs,', trace_frames, 'trace rows,', len(points), 'waypoints',
           '(engine matched)' if engine else '(offline)', flush=True)
 
 
@@ -100,15 +104,21 @@ def check_package():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--engine', type=Path, help='Also run full deterministic replays of all recordings and cuts')
+    p.add_argument('--engine', type=Path, help='Replay historical recordings and archived cuts')
+    p.add_argument('--psi-engine', type=Path, help='Replay psi-1217 records with a compatible build')
     p.add_argument('--package', action='store_true', help='Check all original distribution files, including docs')
     a = p.parse_args()
     if a.package:
         check_package()
     if a.engine:
         replay.check_assets(a.engine)
+    if a.psi_engine:
+        replay.check_assets(a.psi_engine)
+        replay.check_psi(a.psi_engine)
+    engines = {'legacy': a.engine, 'psi-1217': a.psi_engine}
     for item in read(ROOT / 'index.json')['records']:
-        record(item, a.engine)
+        info = read(ROOT / item['path'] / 'record.json')
+        record(item, engines[replay.profile(info)])
     sys.path.insert(0, str(ROOT / 'levels/HS13/research'))
     from verify_handoff import verify
     verify(a.engine)

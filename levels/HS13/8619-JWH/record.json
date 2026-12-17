@@ -1,0 +1,50 @@
+{
+  "id": "HS13-8619-JWH-264Hz",
+  "category": "HS",
+  "level": 13,
+  "revision": "JWH",
+  "status": "verified",
+  "fps": 264,
+  "frames": 58169,
+  "tas": "HS13-8619-JWH-264Hz-plus48.tas",
+  "sha256": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+  "trace_frames": 58121,
+  "trailing_neutral_frames": 48,
+  "score": 8619,
+  "energy": 6119,
+  "lives": 6,
+  "level_bonus": 1300,
+  "finish": 52045,
+  "active_finish": 51213,
+  "sr_last_change_frame": 52047,
+  "stop_event": 52048,
+  "sr_ms": 190530.296875,
+  "settlement_frame": 58120,
+  "excluded_frames": 832,
+  "esc_pairs": [
+    [
+      7388,
+      7546
+    ],
+    [
+      12022,
+      12178
+    ],
+    [
+      26792,
+      27034
+    ],
+    [
+      31874,
+      32026
+    ],
+    [
+      40048,
+      40172
+    ]
+  ],
+  "waypoints": 89,
+  "clock_sha256": "a48160ec28d18924d0a2e2fcf4f3cb54bfb37b254337352bd7a7fa18cd72a8b2",
+  "clock_profile": "psi-1217",
+  "key_runs": 3483
+}

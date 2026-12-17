@@ -1,0 +1,44 @@
+{
+  "source": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+  "method": "Simulated from frame 0 with psi-1217. Change the listed range, trim to frames and hash the decoded <fI> bytes.",
+  "trials": [
+    {
+      "begin": 51986,
+      "end_exclusive": 51996,
+      "key_bits": 8,
+      "frames": 58131,
+      "decoded_sha256": "e33efdb92ba3216d3b51f00eef7059b1b96bf894ea986c1914607cb70af43e26",
+      "finish": 52055,
+      "active_finish": 51223,
+      "0.3.14": {
+        "sr_ms": 190568.1875,
+        "energy": 6119,
+        "score": 8619
+      },
+      "0.3.4": {
+        "sr_ms": 190492.03125,
+        "energy": 6119,
+        "score": 8619
+      }
+    },
+    {
+      "begin": 51986,
+      "end_exclusive": 51994,
+      "key_bits": 9,
+      "frames": 58132,
+      "decoded_sha256": "b66049f4d4b440fae13b82decb16fd79d3e39c8dfc6cf87f6a9ddc9fc4f7f63c",
+      "finish": 52056,
+      "active_finish": 51224,
+      "0.3.14": {
+        "sr_ms": 190571.96875,
+        "energy": 6118,
+        "score": 8618
+      },
+      "0.3.4": {
+        "sr_ms": 190495.8125,
+        "energy": 6118,
+        "score": 8618
+      }
+    }
+  ]
+}

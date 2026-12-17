@@ -1,0 +1,340 @@
+{
+  "reference": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+  "last_observation_fields": [
+    "frame",
+    "sr_ms",
+    "hs_score",
+    "energy",
+    "lives"
+  ],
+  "runs": [
+    {
+      "mode": "r3",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58120,
+      "finish": 52045,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58119,
+        190530.296875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "vckpr",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58120,
+      "finish": 52045,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58119,
+        190530.296875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "57460b74e03736a04530020791df0090ad6b323d77f5abf4167c790e8a1b0ae1"
+      }
+    },
+    {
+      "mode": "ck",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58169,
+      "finish": 52045,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58168,
+        190454.21875,
+        7319,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e",
+        "ModLoader/Mods/BallanceContactStabilizer.bmodp": "c80e0837e3044f8687710895d67c26e33619933afa66f3a80d03534bd8c7646b"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58097,
+      "finish": 52047,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52149
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58096,
+        190537.875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58169,
+      "finish": 52047,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52152
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58168,
+        190461.78125,
+        7319,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58097,
+      "finish": 52047,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52239
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58096,
+        190537.875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58169,
+      "finish": 52045,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58168,
+        190454.21875,
+        7319,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58097,
+      "finish": 52045,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58096,
+        190530.296875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58169,
+      "finish": 52047,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52152
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58168,
+        190461.78125,
+        7319,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58097,
+      "finish": 52047,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52152
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58096,
+        190537.875,
+        0,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "54966c540b7ee5b5fa18fb3fd719a8ddc96c99f1b0b197163ed8eecd4e004cd1",
+      "inputs": 58169,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58169,
+      "finish": 52048,
+      "delta_frames": 3,
+      "first_difference": {
+        "scene": 51798,
+        "velocity": 51798,
+        "angular": 51798,
+        "energy": 52152
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58168,
+        190465.5625,
+        7319,
+        6119,
+        6
+      ],
+      "score": 8619,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    }
+  ]
+}
