@@ -51,6 +51,8 @@ def check_chain(name, steps, known):
 
 
 def verify(engine):
+    from verify_mpair import verify as verify_mpair
+    verify_mpair(engine)
     index = read(CUTS / 'index.json')
     table = {x['seed'] + '.tas': x for x in index}
     require(len(table) == len(index) == len(list(CUTS.glob('s*/*.tas'))), 'Prefix list mismatch')

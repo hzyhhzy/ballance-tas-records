@@ -22,6 +22,7 @@ git -C work/upstream sparse-checkout init --cone
 git -C work/upstream sparse-checkout set assets/runtime ballance-client ballance-core ballance-physics ballance-player ballance-runtime ballance-tas tools virtools-runtime
 git -C work/upstream checkout --detach b469c6027830f387ccf6b3ba42b010d4fba1c4c2
 python engine/build.py --source work/upstream --jobs 2
+python tools/replay.py levels/HS13/8616-Mpair
 python tools/replay.py levels/HS13/8608-v18
 python levels/HS13/research/handoff/resume.py prove --threads 2
 ```
@@ -39,4 +40,4 @@ python levels/HS13/research/handoff/resume.py prove --threads 2
 | [build.py](build.py) | 组装并验证源码、构建、输出程序哈希。已有输出不符时请指定一个新目录 |
 | [replay.py](../tools/replay.py) | 默认 `BALLANCE_BML_VERSION=0.3.14`、`BALLANCE_RELEASE_HELD_FORCES=1`、`BALLANCE_LOSSLESS_TURN=0`。`--version 0.3.4` 同时关闭旧力清理，供兼容性对照 |
 
-完成后，参考成绩应显示 `Matched 59548 rows`。重跑历史窗口时，`prove` 用 `vahie00` 恢复候选，工作目录中不预放答案。它将生成的输入与存档的 `vahie10` 解压后逐字节对照。重放轨迹正确但搜索复现不同，先查 Python 版本、随机种子、脚本、编译配置和窗口输入。请保留历史文件，在新工作目录试验。
+完成后，Mpair 分析版应显示 `Matched 58532 rows`，v18 应显示 `Matched 59548 rows`。本构建用于重放、轨迹比较和 v18 的历史搜索窗口，不含新版研究时的全部实验程序。重跑历史窗口时，`prove` 用 `vahie00` 恢复候选，工作目录中不预放答案。它将生成的输入与存档的 `vahie10` 解压后逐字节对照。重放轨迹正确但搜索复现不同，先查 Python 版本、随机种子、脚本、编译配置和窗口输入。请保留历史文件，在新工作目录试验。

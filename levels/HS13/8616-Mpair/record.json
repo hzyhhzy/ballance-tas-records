@@ -1,0 +1,58 @@
+{
+  "id": "HS13-8616-Mpair-264Hz",
+  "category": "HS",
+  "level": 13,
+  "revision": "Mpair",
+  "status": "verified",
+  "fps": 264,
+  "frames": 58532,
+  "tas": "HS13-8616-Mpair-264Hz.tas",
+  "sha256": "3823d961e3b69d2471b92be3f7faf99cbd11b1c952121f8b06543e4c3981faca",
+  "playback_tas": "HS13-8616-Mpair-264Hz-plus48.tas",
+  "playback_frames": 58580,
+  "playback_sha256": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+  "score": 8616,
+  "energy": 6116,
+  "lives": 6,
+  "level_bonus": 1300,
+  "finish": 52456,
+  "active_finish": 51606,
+  "sr_last_change_frame": 52458,
+  "stop_event": 52459,
+  "sr_ms": 192018.9375,
+  "settlement_frame": 58531,
+  "excluded_frames": 850,
+  "esc_pairs": [
+    [
+      7444,
+      7594
+    ],
+    [
+      12116,
+      12272
+    ],
+    [
+      14274,
+      14282
+    ],
+    [
+      27532,
+      27788
+    ],
+    [
+      28378,
+      28386
+    ],
+    [
+      32128,
+      32282
+    ],
+    [
+      40388,
+      40506
+    ]
+  ],
+  "waypoints": 93,
+  "clock_sha256": "0c4fe84e10cd49982d371053ea9f5aa25ced58e732a87f9de9a2d808d75fad2b",
+  "key_runs": 3318
+}

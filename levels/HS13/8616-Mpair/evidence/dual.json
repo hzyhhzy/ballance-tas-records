@@ -1,0 +1,23 @@
+{
+  "sha256": "3823d961e3b69d2471b92be3f7faf99cbd11b1c952121f8b06543e4c3981faca",
+  "frames": 58532,
+  "hash_basis": "CSV with LF endings, including header",
+  "clock_0314": "0c4fe84e10cd49982d371053ea9f5aa25ced58e732a87f9de9a2d808d75fad2b",
+  "clock_034": "f90025a3e29bbb049abed87f3161f7e755983d0c95a903e797c2227406bc872e",
+  "first_different_row_by_field": {
+    "sr_api_ms": 922,
+    "scene_x": 52138,
+    "scene_y": 52138,
+    "vel_x": 52138,
+    "vel_y": 52138,
+    "vel_z": 52138,
+    "core_x": 52138,
+    "core_y": 52138,
+    "ang_vel_x": 52138,
+    "ang_vel_y": 52138,
+    "ang_vel_z": 52138,
+    "scene_z": 52141,
+    "core_z": 52141,
+    "energy": 52578
+  }
+}

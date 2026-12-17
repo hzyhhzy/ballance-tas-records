@@ -2,6 +2,15 @@
   "format": 1,
   "records": [
     {
+      "id": "HS13-8616-Mpair-264Hz",
+      "path": "levels/HS13/8616-Mpair",
+      "category": "HS",
+      "level": 13,
+      "score": 8616,
+      "fps": 264,
+      "status": "verified"
+    },
+    {
       "id": "HS13-8608-264Hz-v18",
       "path": "levels/HS13/8608-v18",
       "category": "HS",

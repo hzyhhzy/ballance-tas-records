@@ -1,0 +1,10 @@
+{
+  "sha256": "a0f604b8ac3e9a8dc57ceca7391eb76d5081cefe9d25f0f18cf95610c3d53a2e",
+  "frames": 45866,
+  "hash_basis": "CSV with LF endings, including header",
+  "clock_0314": "145fc350e5ff140adce4349a68df5a91deca0cc019c46e23211bd83287b81a0b",
+  "clock_034": "7c1ded1d565bf82a8918a50f5197828336de7558f77ece33d38273e2fe593e27",
+  "first_different_row_by_field": {
+    "sr_api_ms": 922
+  }
+}

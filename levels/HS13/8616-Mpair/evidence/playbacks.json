@@ -1,0 +1,222 @@
+{
+  "reference_unpadded": "3823d961e3b69d2471b92be3f7faf99cbd11b1c952121f8b06543e4c3981faca",
+  "last_observation_fields": [
+    "frame",
+    "sr_ms",
+    "hs_score",
+    "energy",
+    "lives"
+  ],
+  "runs": [
+    {
+      "mode": "ck",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+      "inputs": 58580,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58580,
+      "finish": 52456,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58579,
+        191940.25,
+        7316,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e",
+        "ModLoader/Mods/BallanceContactStabilizer.bmodp": "c80e0837e3044f8687710895d67c26e33619933afa66f3a80d03534bd8c7646b"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+      "inputs": 58580,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58580,
+      "finish": 52458,
+      "delta_frames": 2,
+      "first_difference": {
+        "scene": 52138,
+        "velocity": 52138,
+        "angular": 52138,
+        "energy": 52574
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58579,
+        191947.8125,
+        7316,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    },
+    {
+      "mode": "plain",
+      "loader": "0.3.4",
+      "player": "0.3.9",
+      "input_sha": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+      "inputs": 58580,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58580,
+      "finish": 52460,
+      "delta_frames": 4,
+      "first_difference": {
+        "scene": 52138,
+        "velocity": 52138,
+        "angular": 52138,
+        "energy": 52580
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58579,
+        191955.375,
+        7316,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "OnPreEndLevel plus recorded energy and lives",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "19cc107697ab4f7beba695d092837698881325a61c4deab5a10f835a552801e0",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "f758ce00c2c4d0fa19ba1ec74c79f19949aea23349614ce7a107a3753508ef8e"
+      }
+    },
+    {
+      "mode": "r3",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+      "inputs": 58580,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58531,
+      "finish": 52456,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58530,
+        192018.9375,
+        0,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "3823d961e3b69d2471b92be3f7faf99cbd11b1c952121f8b06543e4c3981faca",
+      "inputs": 58532,
+      "extra_trailing_zero_inputs": 0,
+      "raw_rows": 58532,
+      "finish": 52460,
+      "delta_frames": 4,
+      "first_difference": {
+        "scene": 52138,
+        "velocity": 52138,
+        "angular": 52138,
+        "energy": 52563
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58531,
+        192034.09375,
+        0,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "r3off",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "3823d961e3b69d2471b92be3f7faf99cbd11b1c952121f8b06543e4c3981faca",
+      "inputs": 58532,
+      "extra_trailing_zero_inputs": 0,
+      "raw_rows": 58532,
+      "finish": 52457,
+      "delta_frames": 1,
+      "first_difference": {
+        "scene": 52138,
+        "velocity": 52138,
+        "angular": 52138,
+        "energy": 52578
+      },
+      "event_difference_count": 2,
+      "last_observation": [
+        58531,
+        192022.71875,
+        0,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207"
+      }
+    },
+    {
+      "mode": "vckpr",
+      "loader": "0.3.14",
+      "player": "0.3.9",
+      "input_sha": "73b8026fc1e5683fd897e27a8ca672c627b7af9fc66d284fadbd7b62e96103b8",
+      "inputs": 58580,
+      "extra_trailing_zero_inputs": 48,
+      "raw_rows": 58531,
+      "finish": 52456,
+      "delta_frames": 0,
+      "first_difference": {},
+      "event_difference_count": 0,
+      "last_observation": [
+        58530,
+        192018.9375,
+        0,
+        6116,
+        6
+      ],
+      "score": 8616,
+      "score_source": "callback",
+      "environment": {
+        "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+        "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+        "ModLoader/Mods/TASSupport.bmodp": "57460b74e03736a04530020791df0090ad6b323d77f5abf4167c790e8a1b0ae1"
+      }
+    }
+  ]
+}
