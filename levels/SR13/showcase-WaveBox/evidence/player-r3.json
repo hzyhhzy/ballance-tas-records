@@ -1,0 +1,159 @@
+{
+  "scope": "playback-only",
+  "ranked": false,
+  "mode": "r3",
+  "loader": "0.3.14",
+  "player": "0.3.9",
+  "frames": 39366,
+  "nativeFrames": 39365,
+  "terminalCallbackOnly": true,
+  "inputSHA": "34f6aef7dfb8b410c1823012f15d6ba49ae40bee2850cfd122c5b9b846089445",
+  "tracerSHA": "c6267c8a69f23439ccf51750ec936b5db2c74c7f5339b7fe6de8d11d54e31fc6",
+  "nativeSHA": "d815251c5475361ebd7eb80c671b67b1f9693c1d6e29b0b6a1b8703ff36a8aa0",
+  "finish": 33290,
+  "score": 2814,
+  "firstBallOff": null,
+  "clock": [
+    33292,
+    122640.1484375,
+    0,
+    914,
+    3
+  ],
+  "last": [
+    39364,
+    122640.1484375,
+    0,
+    914,
+    3
+  ],
+  "timer": {
+    "frames": 38451,
+    "mismatches": 0,
+    "first": null
+  },
+  "agreement": {
+    "start": 914,
+    "last_common_frame": 39364,
+    "unpaired_rows": [
+      0,
+      1
+    ],
+    "events": [
+      [
+        113,
+        "start_level"
+      ],
+      [
+        7312,
+        "checkpoint_pre"
+      ],
+      [
+        7322,
+        "checkpoint_post"
+      ],
+      [
+        8595,
+        "checkpoint_pre"
+      ],
+      [
+        8605,
+        "checkpoint_post"
+      ],
+      [
+        26597,
+        "checkpoint_pre"
+      ],
+      [
+        26607,
+        "checkpoint_post"
+      ],
+      [
+        29970,
+        "checkpoint_pre"
+      ],
+      [
+        29978,
+        "checkpoint_post"
+      ],
+      [
+        33290,
+        "level_finish"
+      ]
+    ],
+    "rust_game_over": null,
+    "event_differences": [],
+    "scene": {
+      "samples": 38451,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "velocity": {
+      "samples": 36474,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "angular": {
+      "samples": 36474,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "energy": {
+      "samples": 38451,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    },
+    "lives": {
+      "samples": 38451,
+      "different": 0,
+      "missing": 0,
+      "first": null,
+      "last": null
+    }
+  },
+  "environment": {
+    "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+    "Bin/CK2.dll": "ac409e88fb30d71d61331a853ff24b7382b7d432934fa41b20dca466b4323ac4",
+    "Bin/VxMath.dll": "bd17dddb747c943e6e090471305aeda7f87cfbca401b3fada36be400285973a2",
+    "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+    "BuildingBlocks/physics_RT.dll": "e72e4afcfa5c33a7d3d27776137f8c997b3c52d89d8a8a4745f1ca21e45893ec",
+    "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207",
+    "ModLoader/Mods/TrajectoryLogger.bmodp": "d90cbbf15756466d9ce02d01bdd554464974e91c2d5639c73c20586458a185cd",
+    "Bin/d3d8.dll": "0856419c442c9ba5c180ad32f82f45e6d4f90891c8e117cf39ccd07bb8b30cc5",
+    "Bin/d3d9.dll": "a55b3977be2d0772acdecab9c8dd77737ca796482cc9153ebd98e4a915bcfa99"
+  },
+  "nativeSettlement": [
+    "TAS score settlement complete.",
+    "TAS settled at 122640.148 ms with 914 energy and 3 lives."
+  ],
+  "repeat": {
+    "inputSHA": "34f6aef7dfb8b410c1823012f15d6ba49ae40bee2850cfd122c5b9b846089445",
+    "nativeSHA": "edbf2ab0a9848f499411dbe97c763a051678f9b867399e003918cccd090f4c7c",
+    "nativeFrames": 39365,
+    "clock": [
+      33292,
+      122640.1484375,
+      0,
+      914,
+      3
+    ],
+    "score": 2814,
+    "columns": 56,
+    "matchingColumns": 55,
+    "differentRowsByColumn": {
+      "absolute_ms": 39365
+    },
+    "nativeSettlement": [
+      "TAS score settlement complete.",
+      "TAS settled at 122640.148 ms with 914 energy and 3 lives."
+    ]
+  }
+}

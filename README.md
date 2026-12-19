@@ -37,7 +37,7 @@ python tools/gaps.py levels/HS13/8616-Mpair levels/HS13/8619-JWH
 - [v18 交接练习](levels/HS13/research/handoff/README.md) 包含父代、种子和参数，可重做历史窗口。另有[旧半程输入](levels/HS13/research/partials/README.md)和 [TW3 变木球前缀](levels/HS13/research/TW3/README.md)。
 - 本仓库没有打包训练缓存、整套实验搜索环境、游戏资源、视频或预编译程序。
 
-[第 13 关穿模 SR](levels/SR13/showcase-WaveEnd/README.md) 仅供娱乐。
+[第 13 关穿模 SR](levels/SR13/showcase-WaveBox/README.md) 仅供娱乐。
 
 ## 许可证
 
