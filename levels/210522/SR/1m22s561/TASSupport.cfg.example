@@ -1,0 +1,65 @@
+# Configuration File for Mod: TAS Support - 0.3.14
+
+# Settings applied when starting a TAS recording or playback.
+Replay {
+
+	# Enable deterministic replay fixes while recording or playing.
+	B Enabled 1
+
+	# Order movable contacts by CK object ID.
+	B StableContacts 1
+
+	# Clear input handles and detach hit sounds when removing the player body.
+	B ResetPlayerForces 1
+
+	# Preserve the normal Player x87 precision during replay.
+	B GuardPrecision 1
+
+	# Use 249 ms quarter turns and exact axes for 264 Hz recordings.
+	B LosslessTurns264 0
+
+}
+
+# Miscellaneous
+Misc {
+
+	# Enable TAS Features
+	B Enable 1
+
+	# Record Actions
+	B Record 0
+
+	# Key for stop playing
+	K StopKey 61
+
+	# Show realtime keyboard behavior for TAS records
+	B ShowKeysGui 1
+
+	# Show realtime physics info
+	B ShowInfoGui 0
+
+	# Skip render until the given frame to speed up TAS playing
+	I SkipRenderUntil 0
+
+	# Automatically exit game when ball fell
+	B ExitOnDead 0
+
+	# Automatically exit game when TAS playing finished
+	B ExitOnFinish 0
+
+	# Keep TAS timing through score settlement. After EOF, use neutral input and the last positive frame duration.
+	B PlayThroughSettlement 1
+
+	# Press to exit game quickly
+	K ExitKey 211
+
+	# Automatically load TAS record on game startup
+	S AutoLoadTAS SR210522-1m22s561-264Hz
+
+	# Automatically load given level on game startup
+	I AutoLoadLevel 3
+
+	# Compatibility mode for older TAS records (Restart game to take effect)
+	B LegacyMode 1
+
+}

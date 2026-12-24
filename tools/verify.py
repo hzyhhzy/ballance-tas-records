@@ -45,7 +45,15 @@ def movie_data(path, m, fps):
 def record(entry, engine):
     folder = ROOT / entry['path']
     m = read(folder / 'record.json')
-    for key in ('id', 'level', 'fps', 'category', 'score', 'status'):
+    fields = ['id', 'level', 'fps', 'category', 'status']
+    require(entry['category'] in ('HS', 'SR'), 'Unknown category')
+    if entry['category'] == 'HS':
+        fields.append('score')
+    if entry['category'] == 'SR' or 'sr_ms' in entry:
+        fields.append('sr_ms')
+    if 'map' in m or 'map' in entry:
+        fields.append('map')
+    for key in fields:
         require(entry[key] == m[key], 'Index mismatch at ' + key)
     movie = folder / m['tas']
     _, seq, spans = movie_data(movie, m, m['fps'])
@@ -55,7 +63,13 @@ def record(entry, engine):
             and not any(seq[trace_frames:]), 'Unexpected inputs following settlement')
     require(active(m['finish'], spans) == m['active_finish'], 'Incorrect active finish')
     require(sum(b - a for a, b in spans) == m['excluded_frames'], 'Incorrect pause length')
-    require(m['energy'] + 200 * m['lives'] + m['level_bonus'] == m['score'], 'Score mismatch')
+    if m['category'] == 'SR':
+        require(m['finish'] <= m['sr_last_change_frame'] <= m['stop_event'] <= m['settlement_frame'],
+                'Invalid SR finish sequence')
+    if m['category'] == 'HS':
+        require(m['energy'] + 200 * m['lives'] + m['level_bonus'] == m['score'], 'Score mismatch')
+        if 'slot_bonus' in m:
+            require(m['slot_score'] - m['slot_bonus'] == m['score'], 'Custom map score mismatch')
     with (folder / 'input-runs.csv').open(encoding='utf8', newline='') as f:
         i = 0
         for j, r in enumerate(csv.DictReader(f), 1):
@@ -79,6 +93,9 @@ def record(entry, engine):
     with gzip.open(clock, 'rt', encoding='utf8', newline='') as f:
         for i, row in enumerate(csv.DictReader(f)):
             require(i == int(row['frame']), 'Clock row out of sequence')
+            if m['category'] == 'SR' and i >= m['sr_last_change_frame']:
+                require(struct.pack('<f', float(row['sr_api_ms'])) == struct.pack('<f', m['sr_ms']),
+                        f'SR changed after stop at {i}')
             if i in expected:
                 require(expected[i] in row['events'].split('|'), f'Event missing at {i}')
         require(i == m['settlement_frame'] == trace_frames - 1, 'Missing settlement')
@@ -115,7 +132,7 @@ def main():
     if a.psi_engine:
         replay.check_assets(a.psi_engine)
         replay.check_psi(a.psi_engine)
-    engines = {'legacy': a.engine, 'psi-1217': a.psi_engine}
+    engines = {'legacy': a.engine, 'psi-1217': a.psi_engine, 'custom-c15': None}
     for item in read(ROOT / 'index.json')['records']:
         info = read(ROOT / item['path'] / 'record.json')
         record(item, engines[replay.profile(info)])

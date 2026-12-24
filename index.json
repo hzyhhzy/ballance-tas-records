@@ -27,6 +27,27 @@
       "score": 8608,
       "fps": 264,
       "status": "verified"
+    },
+    {
+      "id": "HS210522-8111-264Hz",
+      "path": "levels/210522/HS/8111",
+      "category": "HS",
+      "level": 3,
+      "map": "210522图",
+      "fps": 264,
+      "status": "verified",
+      "sr_ms": 114303.03125,
+      "score": 8111
+    },
+    {
+      "id": "SR210522-1m22s561-264Hz",
+      "path": "levels/210522/SR/1m22s561",
+      "category": "SR",
+      "level": 3,
+      "map": "210522图",
+      "fps": 264,
+      "status": "verified",
+      "sr_ms": 82560.6015625
     }
   ]
 }

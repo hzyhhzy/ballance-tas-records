@@ -5,6 +5,10 @@ Ballance 的 TAS 输入、实机成绩和路线研究。每条正式成绩附按
 | 关卡 | 收录成绩 | SR 停表 | 帧率 | 回放 |
 | --- | ---: | ---: | ---: | --- |
 | [HS13](levels/HS13/README.md) | [8619 · JWH](levels/HS13/8619-JWH/README.md) | 03:10.530 | 264 Hz | [下载固定视角 TAS](levels/HS13/8619-JWH/HS13-8619-JWH-264Hz-plus48.tas) · [安装与配置](levels/HS13/README.md) |
+| [210522 图 · HS](levels/210522/README.md) | [8111 分](levels/210522/HS/8111/README.md) | 01:54.303 | 264 Hz | [下载固定视角 TAS](levels/210522/HS/8111/HS210522-8111-264Hz.tas) · [安装与配置](levels/210522/README.md#怎样回放) |
+| [210522 图 · SR](levels/210522/README.md) | [1:22.561](levels/210522/SR/1m22s561/README.md) | 01:22.561 | 264 Hz | [下载固定视角 TAS](levels/210522/SR/1m22s561/SR210522-1m22s561-264Hz.tas) · [安装与配置](levels/210522/README.md#怎样回放) |
+
+210522 图为自制关卡。HS 扣除第 3 关的 300 分奖励。SR 以停表时间为准，冲线后掉命未影响计时。
 
 **HS13 收齐 25 颗分数球和 3 颗命球，结算 6119 能量、6 命。** 相对 [8616 Mpair](levels/HS13/8616-Mpair/README.md) 节省 393 个有效帧，约 1.49 秒。相对 [8608 v18](levels/HS13/8608-v18/README.md) 节省 1399 帧，约 5.30 秒。Player 0.3.9 下，官方 BML+ 0.3.14 配 TASSupport R3、VirtualCK PR 测试组合及 0.3.4 配 CK 排序均在第 52045 帧触发终点。关闭稳定措施的详情见[实机对照](levels/HS13/README.md)。
 

@@ -12,6 +12,8 @@
 
 ## 数据的意义
 
+- [210522 图](../levels/210522/README.md) 的两种项目共用一张自制图。`map` 与 `map_sha256` 标识地图，`level` 是实机使用的关卡槽位。HS 的 `score` 已从 `slot_score` 扣除 `slot_bonus`，SR 用 `sr_ms` 排名。`custom-c15` 的轨迹仅做离线校验。
+
 - `clock_profile` 标识用于生成 `evidence/clock.csv.gz` 的物理构建。省略时按旧基线 `legacy` 处理。更换构建后，从开局重新生成轨迹与存档，分开记录模拟器的计算结果和实机回放结果。[版本和核验命令](../engine/README.md) 明确了各组可复现的范围。
 - `record.json` 是成绩元数据，`frames` 是 `tas` 指定的完整输入数。JWH 的单个 TAS 含 `trailing_neutral_frames` 帧结算后空输入。`tools/replay.py` 接收成绩目录时默认只重放 `trace_frames` 帧，包含结算帧。旧记录未设置该值时按 `frames` 处理。Mpair 单独提供了回放版，另列 `playback_tas`、`playback_frames` 和 `playback_sha256`。帧号从 0 开始。`finish` 是触发终点的帧，`sr_ms` 是最终 SR 毫秒数，`settlement_frame` 是实际结算。总输入还包含开场、暂停和结算过程。
 - `esc_pairs` 记录每组按下 ESC 的两个起点。有效帧号等于原始帧号减去此前所有暂停区间的长度，区间含起点、不含终点。有效帧号用于路线比较。游戏自身的计时和结算以实机记录为准。

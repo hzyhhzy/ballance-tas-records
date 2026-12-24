@@ -47,7 +47,7 @@ def check_assets(engine):
 
 def profile(record):
     name = record.get('clock_profile', 'legacy')
-    if name not in ('legacy', 'psi-1217'):
+    if name not in ('legacy', 'psi-1217', 'custom-c15'):
         raise ValueError('Unknown clock profile: ' + str(name))
     return name
 
@@ -108,6 +108,8 @@ def main():
     count = None if args.through is None else args.through + 1
     if movie.is_dir():
         m = json.loads((movie / 'record.json').read_text(encoding='utf8'))
+        if profile(m) == 'custom-c15':
+            p.error('Custom map requires the C15 map build and assets. See levels/210522/README.md.')
         if profile(m) == 'psi-1217':
             args.engine = args.engine or PSI_DEFAULT
             check_psi(args.engine)

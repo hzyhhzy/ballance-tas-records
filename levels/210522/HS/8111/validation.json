@@ -1,0 +1,243 @@
+{
+  "name": "bow5pad",
+  "input_sha256": "d87faea34610c904145bb8daa83c8f2c0737721bf01cf6ecc8ca32dce6aeaa74",
+  "trace_sha256": "a4b6a74ae53b804edcd7762ae348ce77acb924250938c8eff6fde9905c0ce9e5",
+  "frames": 32424,
+  "pause_raw": [
+    [
+      7626,
+      7864
+    ],
+    [
+      12212,
+      12442
+    ],
+    [
+      19504,
+      19798
+    ],
+    [
+      26144,
+      26422
+    ],
+    [
+      32002,
+      32292
+    ]
+  ],
+  "settle_space_raw": 32422,
+  "fps": 264,
+  "ctrl_keys": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    32,
+    128
+  ],
+  "checkpoint_raw": [
+    7979,
+    12732,
+    19955,
+    26543
+  ],
+  "finish_raw": 32409,
+  "stop_raw": 32411,
+  "settlement_raw": 32423,
+  "sr_ms": 114303.03125,
+  "energy": 6711,
+  "lives": 7,
+  "base_score": 8111,
+  "slot3_score": 8411,
+  "after_ship": 0,
+  "segments": [
+    {
+      "num": 1,
+      "tas_frame": 7979,
+      "ms": 25893.939453,
+      "segment_ms": 25893.939453,
+      "pickups": 4,
+      "lives": 4,
+      "energy": 1828
+    },
+    {
+      "num": 2,
+      "tas_frame": 12732,
+      "ms": 43026.515625,
+      "segment_ms": 17132.576172,
+      "pickups": 4,
+      "lives": 4,
+      "energy": 2673
+    },
+    {
+      "num": 3,
+      "tas_frame": 19955,
+      "ms": 69272.726562,
+      "segment_ms": 26246.210938,
+      "pickups": 5,
+      "lives": 5,
+      "energy": 3721
+    },
+    {
+      "num": 4,
+      "tas_frame": 26543,
+      "ms": 93174.242188,
+      "segment_ms": 23901.515625,
+      "pickups": 8,
+      "lives": 6,
+      "energy": 5433
+    },
+    {
+      "num": 5,
+      "tas_frame": 32411,
+      "ms": 114303.03125,
+      "segment_ms": 21128.789062,
+      "pickups": 6,
+      "lives": 7,
+      "energy": 6711
+    }
+  ],
+  "final_guard_raw": [
+    32002,
+    32292
+  ],
+  "last_pickup_credit": 32227,
+  "speeds": {
+    "max_speed": 57.184,
+    "max_up": 29.871,
+    "max_impulse_gain": 7.179,
+    "climbs": [
+      [
+        20.14,
+        17939,
+        18127
+      ],
+      [
+        14.88,
+        10705,
+        10869
+      ],
+      [
+        12.3,
+        5618,
+        5747
+      ],
+      [
+        9.45,
+        25297,
+        25453
+      ],
+      [
+        9.3,
+        16413,
+        16547
+      ],
+      [
+        8.01,
+        15527,
+        15614
+      ],
+      [
+        6.97,
+        9746,
+        9887
+      ],
+      [
+        5.78,
+        24097,
+        24209
+      ],
+      [
+        5.68,
+        23202,
+        23311
+      ],
+      [
+        5.57,
+        7082,
+        7231
+      ]
+    ],
+    "before_stop": {
+      "max_speed": 57.184,
+      "max_up": 29.871,
+      "max_impulse_gain": 7.179,
+      "peak_frame": 28393
+    },
+    "after_stop": {
+      "max_speed": 17.602,
+      "max_up": -9.945,
+      "max_impulse_gain": 0.108,
+      "peak_frame": 32423
+    }
+  },
+  "native": {
+    "tag": "bow5padP",
+    "rows_compared": 32424,
+    "sr_rows_compared": 32416,
+    "log": [
+      "[12/24/2026 09:26:12.151] [TASSupport/INFO]: TAS score settlement complete.",
+      "[12/24/2026 09:26:12.151] [TASSupport/INFO]: TAS settled at 114303.031 ms with 6711 energy and 7 lives."
+    ],
+    "sha256": "4192b73f4a46836d0c6837d2d3d65ec389469d4bc18d300d6fa79d1ead01de80",
+    "map_hash": "b810e0a6d9e14bcd8b67df00bd0a05f0965480adcab4c65b6ffba7b832dfbfff",
+    "desktop_ok": true,
+    "post_stop_diff": {},
+    "publication": {
+      "raw": 39233,
+      "first_live_dt": 14.1571836,
+      "published": 8411,
+      "net": 8111,
+      "callback_energy": 6711,
+      "callback_lives": 7,
+      "sha256": "1618f000f264efb34275dbbd0bc4778860e38f09cac3c6126f935e858c33263a"
+    }
+  },
+  "particle_guards": [
+    {
+      "sector": 1,
+      "pause": 7626,
+      "resume": 7864,
+      "credit": 7796,
+      "spare": 68,
+      "held": 238
+    },
+    {
+      "sector": 2,
+      "pause": 12212,
+      "resume": 12442,
+      "credit": 12375,
+      "spare": 67,
+      "held": 230
+    },
+    {
+      "sector": 3,
+      "pause": 19504,
+      "resume": 19798,
+      "credit": 19731,
+      "spare": 67,
+      "held": 294
+    },
+    {
+      "sector": 4,
+      "pause": 26144,
+      "resume": 26422,
+      "credit": 26356,
+      "spare": 66,
+      "held": 278
+    },
+    {
+      "sector": 5,
+      "pause": 32002,
+      "resume": 32292,
+      "credit": 32227,
+      "spare": 65,
+      "held": 290
+    }
+  ]
+}

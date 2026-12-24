@@ -1,0 +1,106 @@
+{
+  "route": "gale5p3z",
+  "category": "SR",
+  "slot": 3,
+  "hz": 264,
+  "frames": 25342,
+  "sha256": "7d30e6cefdf331d3764b8aa582974fdf4e60c7c372904c26dedabb8378630e48",
+  "map_sha256": "b810e0a6d9e14bcd8b67df00bd0a05f0965480adcab4c65b6ffba7b832dfbfff",
+  "sr_ms": 82560.6015625,
+  "checkpoints": [
+    4369,
+    7122,
+    11655,
+    17416
+  ],
+  "segments": [
+    {
+      "sector": 1,
+      "raw": 4369,
+      "ms": 13121.2119140625,
+      "segment_ms": 13121.2119140625,
+      "lives": 4
+    },
+    {
+      "sector": 2,
+      "raw": 7122,
+      "ms": 23549.2421875,
+      "segment_ms": 10428.0302734375,
+      "lives": 4
+    },
+    {
+      "sector": 3,
+      "raw": 11655,
+      "ms": 40719.6953125,
+      "segment_ms": 17170.453125,
+      "lives": 4
+    },
+    {
+      "sector": 4,
+      "raw": 17416,
+      "ms": 62541.66796875,
+      "segment_ms": 21821.97265625,
+      "lives": 4
+    },
+    {
+      "sector": 5,
+      "raw": 22701,
+      "ms": 82560.6015625,
+      "segment_ms": 20018.93359375,
+      "lives": 5
+    }
+  ],
+  "finish_raw": 22699,
+  "stop_raw": 22701,
+  "settlement_raw": 25341,
+  "ball_off_raw": [
+    24347
+  ],
+  "life_loss_raw": [
+    24611
+  ],
+  "finish_lives": 5,
+  "settled_lives": 4,
+  "settled_energy": 1434,
+  "esc_raw": [],
+  "keys": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+  ],
+  "before_finish": {
+    "max_speed": 62.635032653808594,
+    "peak_frame": 3815,
+    "velocity_at_peak": [
+      21.383464813232422,
+      -58.118003845214844,
+      9.391074180603027
+    ],
+    "max_up": 16.79517364501953,
+    "max_speed_increase": 6.803977966308594
+  },
+  "player": {
+    "tag": "gale5p3zN",
+    "private_silent": true,
+    "hits": 0,
+    "recorded_rows": 25341,
+    "log": [
+      "[12/24/2026 10:57:55.564] [TASSupport/INFO]: TAS score settlement complete.",
+      "[12/24/2026 10:57:55.564] [TASSupport/INFO]: TAS settled at 82560.6016 ms with 1434 energy and 4 lives."
+    ],
+    "csv_sha256": "52d8b35b4dbc65d6027f95e85ecfad2aa837a6eb29dd3705becc4ad621ea4031"
+  },
+  "simulator": {
+    "trajectory": "gale5p3z",
+    "trace_sha256": "c32e52d57744328ba3c86bb8092a8f831c137ee3e91b9000b509cd45398af7ac",
+    "compared_rows": 25341,
+    "sr_rows": 25333,
+    "differences": {}
+  }
+}

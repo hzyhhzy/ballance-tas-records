@@ -1,0 +1,52 @@
+{
+  "id": "HS210522-8111-264Hz",
+  "category": "HS",
+  "level": 3,
+  "map": "210522图",
+  "fps": 264,
+  "status": "verified",
+  "sr_ms": 114303.03125,
+  "score": 8111,
+  "revision": "8111",
+  "frames": 32424,
+  "tas": "HS210522-8111-264Hz.tas",
+  "sha256": "d87faea34610c904145bb8daa83c8f2c0737721bf01cf6ecc8ca32dce6aeaa74",
+  "map_sha256": "b810e0a6d9e14bcd8b67df00bd0a05f0965480adcab4c65b6ffba7b832dfbfff",
+  "energy": 6711,
+  "lives": 7,
+  "finish": 32409,
+  "active_finish": 31079,
+  "sr_last_change_frame": 32411,
+  "stop_event": 32412,
+  "settlement_frame": 32423,
+  "excluded_frames": 1330,
+  "esc_pairs": [
+    [
+      7626,
+      7864
+    ],
+    [
+      12212,
+      12442
+    ],
+    [
+      19504,
+      19798
+    ],
+    [
+      26144,
+      26422
+    ],
+    [
+      32002,
+      32292
+    ]
+  ],
+  "waypoints": 49,
+  "clock_sha256": "a4b6a74ae53b804edcd7762ae348ce77acb924250938c8eff6fde9905c0ce9e5",
+  "clock_profile": "custom-c15",
+  "key_runs": 844,
+  "level_bonus": 0,
+  "slot_score": 8411,
+  "slot_bonus": 300
+}
