@@ -1,0 +1,249 @@
+{
+  "game": "Player 0.3.9",
+  "loader": "BML+ 0.3.14",
+  "plugin": "TASSupport R3",
+  "level": 3,
+  "raw_hz": 264,
+  "hashes": {
+    "tas": "5fcd10f766347b94d9ae5632c045f013455e554521e16cbdf1d62a0dd735cdea",
+    "map": "341e3640823a5efeee2799a431074529a856cd3fe2dc42800b7691f04370b16e",
+    "clock": "7debf2e5e2efb51afdadc1c5ea86e54816c3d627862199a990bdc6909330314d",
+    "Bin/Player.exe": "72ad4e38174af7634679c741701c46ad5099195cac66710411290aa65fcd306e",
+    "BuildingBlocks/BMLPlus.dll": "e4227a454bf83d4c575ef41444837100edf54e32828e198b93b3fe9a954d344e",
+    "ModLoader/Mods/TASSupport.bmodp": "b79b48139aac3a800708c85b7e96a66ec9065a65ba5b8f2ac59087e7a32e6207",
+    "beam": "91ca561a8a3da8f79441549587be3a90a2629cbb529c3fe69884fd373a169dfa",
+    "TASSupport.cfg.example": "190c611ffbdcb426ffbc9c09b29afbc4665f75207f2257e81158352d7810308a"
+  },
+  "split_events": [
+    {
+      "frame": 915,
+      "event": "ball_nav_active",
+      "ms": 3.7878787517547607,
+      "position": [
+        0.0,
+        4.3731885,
+        0.0
+      ]
+    },
+    {
+      "frame": 1884,
+      "event": "ball_nav_active",
+      "ms": 3674.242431640625,
+      "position": [
+        20.0005207,
+        5.57765579,
+        0.000695605762
+      ]
+    },
+    {
+      "frame": 14521,
+      "event": "checkpoint_pre",
+      "ms": 51541.66796875,
+      "position": [
+        5561.69043,
+        -2370.71704,
+        -122.052307
+      ]
+    },
+    {
+      "frame": 15916,
+      "event": "checkpoint_pre",
+      "ms": 56825.7578125,
+      "position": [
+        5545.24219,
+        -3452.95874,
+        -135.937958
+      ]
+    },
+    {
+      "frame": 33912,
+      "event": "checkpoint_pre",
+      "ms": 124992.421875,
+      "position": [
+        2604.79248,
+        -6148.82031,
+        -2771.83545
+      ]
+    },
+    {
+      "frame": 34962,
+      "event": "ball_nav_active",
+      "ms": 128969.6953125,
+      "position": [
+        2693.81934,
+        -6147.62305,
+        -2771.82495
+      ]
+    },
+    {
+      "frame": 72187,
+      "event": "ball_nav_active",
+      "ms": 269973.46875,
+      "position": [
+        6203.98682,
+        -5358.60889,
+        -1947.9209
+      ]
+    },
+    {
+      "frame": 75790,
+      "event": "ball_nav_active",
+      "ms": 283621.21875,
+      "position": [
+        6204.01514,
+        4751.48145,
+        -2008.82092
+      ]
+    },
+    {
+      "frame": 76925,
+      "event": "level_finish",
+      "ms": 287920.4375,
+      "position": [
+        6306.69873,
+        4747.22607,
+        -2008.75708
+      ]
+    }
+  ],
+  "stop_ms": 287928.03125,
+  "drop_count": 0,
+  "space_frames": [
+    76953,
+    76954
+  ],
+  "player_runs": [
+    {
+      "id": "polarCorkFullA",
+      "frames": 76954,
+      "trace_sha256": "ff25949062bfa93eae8dc8a61fa2a3b37bf291451bfd35dbbe33c5ff54642ef0",
+      "checked": {
+        "position": 76946,
+        "velocity": 73405,
+        "angular_velocity": 73405,
+        "energy_lives": 76954,
+        "sr_ms": 76946
+      },
+      "settlement": "[12/27/2026 00:12:43.735] [TASSupport/INFO]: TAS settled at 287928.031 ms with 1284 energy and 4 lives."
+    },
+    {
+      "id": "polarCorkRepeatB",
+      "frames": 76954,
+      "trace_sha256": "efeae89986f7b2f1e89bc1b31206632b6497705eb0cf4ea97e6e49343a065077",
+      "checked": {
+        "position": 76946,
+        "velocity": 73405,
+        "angular_velocity": 73405,
+        "energy_lives": 76954,
+        "sr_ms": 76946
+      },
+      "settlement": "[12/27/2026 00:14:26.318] [TASSupport/INFO]: TAS settled at 287928.031 ms with 1284 energy and 4 lives."
+    }
+  ],
+  "unavailable_inclusive_raw": {
+    "position": [
+      [
+        0,
+        7
+      ]
+    ],
+    "velocity": [
+      [
+        0,
+        912
+      ],
+      [
+        1224,
+        1882
+      ],
+      [
+        34302,
+        34960
+      ],
+      [
+        71527,
+        72185
+      ],
+      [
+        75130,
+        75788
+      ]
+    ],
+    "angular_velocity": [
+      [
+        0,
+        912
+      ],
+      [
+        1224,
+        1882
+      ],
+      [
+        34302,
+        34960
+      ],
+      [
+        71527,
+        72185
+      ],
+      [
+        75130,
+        75788
+      ]
+    ],
+    "energy_lives": [],
+    "sr_ms": [
+      [
+        0,
+        7
+      ]
+    ]
+  },
+  "repeat_check": {
+    "rows": 76954,
+    "runs": [
+      "polarCorkFullA",
+      "polarCorkRepeatB"
+    ],
+    "ignored_host_fields": {
+      "main_tick": 76954,
+      "absolute_ms": 76954
+    },
+    "other_differences": 0,
+    "normalized_player_rows_sha256": "2ff083f1868ab0ce3a70eace9950ea672d201fef9050f6fac542b4b2e8826392",
+    "normalization": "Drop the header, main_tick and absolute_ms. Preserve the other columns verbatim. End each data row with LF."
+  },
+  "rendered_tails": [
+    {
+      "render_from": 74527,
+      "settlement": "[12/27/2026 00:26:26.241] [TASSupport/INFO]: TAS settled at 287928.031 ms with 1284 energy and 4 lives."
+    },
+    {
+      "render_from": 71327,
+      "settlement": "[12/27/2026 00:32:26.355] [TASSupport/INFO]: TAS settled at 287928.031 ms with 1284 energy and 4 lives."
+    }
+  ],
+  "simulation": {
+    "cf11": "6bcb46a6e0bf4f7cb46598e25ea3d96a5008e290",
+    "assets": {
+      "assets/runtime/Level_03.pack": "9405e89d07d5af7cde9f19453e77a7d4bdb21c628f3ec0b80dba480539445f35",
+      "assets/runtime/shared.pack": "a3799bd16b4a1d18d43e8fa76c202bfb94d3f4cdda0abb7b7cae5d6d6a9a3219"
+    },
+    "sim_csv_sha256": "b0c2a9442ef792ea43b5bca9cc4f17ae57891f635397d7f0854433cd2096b1d7",
+    "sim_rows": 76955,
+    "replays": [
+      {
+        "tag": "polarCorkFullA",
+        "frames": 76954,
+        "values": 902122,
+        "errors": 0
+      },
+      {
+        "tag": "polarCorkRepeatB",
+        "frames": 76954,
+        "values": 902122,
+        "errors": 0
+      }
+    ]
+  }
+}

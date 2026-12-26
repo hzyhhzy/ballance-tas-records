@@ -132,7 +132,7 @@ def main():
     if a.psi_engine:
         replay.check_assets(a.psi_engine)
         replay.check_psi(a.psi_engine)
-    engines = {'legacy': a.engine, 'psi-1217': a.psi_engine, 'custom-c15': None}
+    engines = {'legacy': a.engine, 'psi-1217': a.psi_engine, 'custom-c15': None, 'cloudfall-cf11': None}
     for item in read(ROOT / 'index.json')['records']:
         info = read(ROOT / item['path'] / 'record.json')
         record(item, engines[replay.profile(info)])

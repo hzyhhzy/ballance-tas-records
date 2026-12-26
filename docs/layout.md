@@ -12,6 +12,8 @@
 
 ## 数据的意义
 
+- [巨型过山车图 v1](../levels/Cloudfall/README.md) 的地图随 GitHub Release 单独分发。记录中的 `clock_profile` 为 `cloudfall-cf11`，对应生成轨迹的模拟器构建。独立的 [Cloudfall 回放工具](https://github.com/hzyhhzy/ballance-tas/blob/main/docs/cloudfall-sr.md) 可以从地图和游戏资源重新生成物理数据。
+
 - [210522 图](../levels/210522/README.md) 的两种项目共用一张自制图。`map` 与 `map_sha256` 标识地图，`level` 是实机使用的关卡槽位。HS 的 `score` 已从 `slot_score` 扣除 `slot_bonus`，SR 用 `sr_ms` 排名。`custom-c15` 的轨迹仅做离线校验。
 
 - `clock_profile` 标识用于生成 `evidence/clock.csv.gz` 的物理构建。省略时按旧基线 `legacy` 处理。更换构建后，从开局重新生成轨迹与存档，分开记录模拟器的计算结果和实机回放结果。[版本和核验命令](../engine/README.md) 明确了各组可复现的范围。

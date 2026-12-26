@@ -48,6 +48,16 @@
       "fps": 264,
       "status": "verified",
       "sr_ms": 82560.6015625
+    },
+    {
+      "id": "SRCloudfall-4m47s928-264Hz",
+      "path": "levels/Cloudfall/SR/4m47s928",
+      "category": "SR",
+      "level": 3,
+      "map": "巨型过山车图 v1",
+      "fps": 264,
+      "status": "verified",
+      "sr_ms": 287928.03125
     }
   ]
 }

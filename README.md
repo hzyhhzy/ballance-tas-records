@@ -7,6 +7,7 @@ Ballance 的 TAS 输入、实机成绩和路线研究。每条正式成绩附按
 | [HS13](levels/HS13/README.md) | [8619 · JWH](levels/HS13/8619-JWH/README.md) | 03:10.530 | 264 Hz | [下载固定视角 TAS](levels/HS13/8619-JWH/HS13-8619-JWH-264Hz-plus48.tas) · [安装与配置](levels/HS13/README.md) |
 | [210522 图 · HS](levels/210522/README.md) | [8111 分](levels/210522/HS/8111/README.md) | 01:54.303 | 264 Hz | [下载固定视角 TAS](levels/210522/HS/8111/HS210522-8111-264Hz.tas) · [安装与配置](levels/210522/README.md#怎样回放) |
 | [210522 图 · SR](levels/210522/README.md) | [1:22.561](levels/210522/SR/1m22s561/README.md) | 01:22.561 | 264 Hz | [下载固定视角 TAS](levels/210522/SR/1m22s561/SR210522-1m22s561-264Hz.tas) · [安装与配置](levels/210522/README.md#怎样回放) |
+| [巨型过山车图 v1 · SR](levels/Cloudfall/README.md) | [4:47.928](levels/Cloudfall/SR/4m47s928/README.md) | 04:47.928 | 264 Hz | [下载固定视角 TAS](levels/Cloudfall/SR/4m47s928/SRCloudfall-4m47s928-264Hz.tas) · [地图与截图](https://github.com/hzyhhzy/ballance-tas-records/releases/tag/cloudfall-v1) · [安装与配置](levels/Cloudfall/README.md#怎样回放) |
 
 210522 图为自制关卡。HS 扣除第 3 关的 300 分奖励。SR 以停表时间为准，冲线后掉命未影响计时。
 
